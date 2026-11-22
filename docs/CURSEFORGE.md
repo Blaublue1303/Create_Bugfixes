@@ -14,6 +14,10 @@ Every fix targets one reported issue on the [Create issue tracker](https://githu
 
 > In "Items" mode every slot now always counts as 64 items. Use "Stacks" mode to detect full containers of unstackable items.
 
+**Contraptions & Equipment**
+- [#8081](https://github.com/Creators-of-Create/Create/issues/8081) — Sticky Mechanical Pistons pull Gearboxes back when retracting.
+- [#8087](https://github.com/Creators-of-Create/Create/issues/8087) — Potato Cannon projectiles fall down again instead of flying upwards forever.
+
 **Tags**
 - [#10674](https://github.com/Creators-of-Create/Create/issues/10674) — The Controller Rail is now part of `#minecraft:rails`.
 

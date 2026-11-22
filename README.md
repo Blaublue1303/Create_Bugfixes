@@ -12,6 +12,8 @@ Was geplant ist und was schon erledigt ist, steht in **[TODO.md](TODO.md)**.
 | [#10674](https://github.com/Creators-of-Create/Create/issues/10674) | Controller Rail fehlt im Tag `#minecraft:rails` | ✅ per Item-Tag |
 | [#7583](https://github.com/Creators-of-Create/Create/issues/7583) | Threshold Switch setzt Werte zurück, wenn das Inventar fehlt | ✅ Mixin (ungetestet) |
 | [#7688](https://github.com/Creators-of-Create/Create/issues/7688), [#9489](https://github.com/Creators-of-Create/Create/issues/9489), [#9490](https://github.com/Creators-of-Create/Create/issues/9490) | Threshold Switch rechnet mit nicht 64er-stapelbaren Items falsch | ✅ Mixin (ungetestet) |
+| [#8081](https://github.com/Creators-of-Create/Create/issues/8081) | Sticky Mechanical Piston zieht Gearboxen nicht zurück | ✅ Mixin (ungetestet) |
+| [#8087](https://github.com/Creators-of-Create/Create/issues/8087) | Potato-Cannon-Projektile ignorieren die Schwerkraft | ✅ Mixin (ungetestet) |
 | alle weiteren | siehe [TODO.md](TODO.md) | offen |
 
 ## Voraussetzungen

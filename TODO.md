@@ -22,7 +22,8 @@ Aufwand: S = Tag/Datapack oder ein kleiner Mixin, M = ein bis zwei Mixins mit et
   https://github.com/Creators-of-Create/Create/issues/10730
 - [ ] 🟥 **#8082 Item-Dupe mit Factory Gauge und Repackager** · M
   https://github.com/Creators-of-Create/Create/issues/8082
-- [ ] 🟥 **#10117 Erstes Umsetzen eines Zuges mit dem Schraubenschlüssel löscht ein Item aus dem Inventar** · M (bestätigt)
+- [ ] 🟥 **#10117 Erstes Umsetzen eines Zuges mit dem Schraubenschlüssel löscht ein Item aus dem Inventar** · L (bestätigt)
+  Im Code von `TrainRelocator`/`TrainRelocationPacket` keine direkte Ursache gefunden. Braucht Debugging im Spiel (Inventar vor/nach dem Umsetzen loggen).
   https://github.com/Creators-of-Create/Create/issues/10117
 - [ ] 🟥 **#10516 Phantom-Überlastung (Stress) nach dem Neuladen der Welt** · M
   https://github.com/Creators-of-Create/Create/issues/10516
@@ -48,8 +49,8 @@ Aufwand: S = Tag/Datapack oder ein kleiner Mixin, M = ein bis zwei Mixins mit et
 - [ ] 🟧 **#10336** Factory Gauge akzeptiert keine Filter als Ziel-Item · M
 
 ### Bewegung und Kinetik
-- [ ] 🟧 **#8081** Gearbox wird von Sticky Mechanical Piston nicht zurückgezogen (bestätigt) · S
-- [ ] 🟧 **#8087** Potato-Cannon-Projektile ignorieren die Schwerkraft nach oben (bestätigt) · S
+- [x] 🟧 **#8081** Gearbox wird von Sticky Mechanical Piston nicht zurückgezogen (bestätigt) · S → `StickyPistonGearboxMixin` (ungetestet)
+- [x] 🟧 **#8087** Potato-Cannon-Projektile ignorieren die Schwerkraft nach oben (bestätigt) · S → `PotatoProjectileGravityMixin` (ungetestet). Ursache: seit MC 1.20.5 beschleunigt `AbstractHurtingProjectile` jedes Tick um `accelerationPower` = 0.1, mehr als Creates Schwerkraft von 0.05.
 - [ ] 🟧 **#10788** Deployer leert ein Basin nicht, wenn er von der Seite kommt · S
 
 ### Schematics
@@ -61,7 +62,7 @@ Aufwand: S = Tag/Datapack oder ein kleiner Mixin, M = ein bis zwei Mixins mit et
 - [x] 🟨 **#10674** Controller Rail fehlt im Item-Tag `#minecraft:rails` · S
   Erledigt per Tag: `src/main/resources/data/minecraft/tags/item/rails.json`.
 - [ ] 🟨 **#10890** Copycat befüllen erhöht `Stats.ITEM_USED` nicht, daher füllen Auto-Refill-Mods die Hand nicht nach · S
-  Ansatz: Nach dem Befüllen `player.awardStat(Stats.ITEM_USED.get(item))` aufrufen.
+  Ansatz: Nach dem Befüllen `player.awardStat(Stats.ITEM_USED.get(item))` aufrufen. Achtung: Das `shrink` steckt in einem Lambda in `CopycatBlock#useItemOn`, ein Mixin dort ist fragil.
 
 ## Bewusst nicht im Scope
 
