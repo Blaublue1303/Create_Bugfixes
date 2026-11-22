@@ -33,6 +33,8 @@ Java 21 wird benötigt.
 ./gradlew runServer      # Testserver mit Create
 ```
 
+Veröffentlichen auf GitHub und CurseForge: siehe [docs/CURSEFORGE-SETUP.md](docs/CURSEFORGE-SETUP.md).
+
 Jeder Push baut die Mod außerdem per GitHub Actions; das fertige Jar hängt dann als Artefakt am Workflow-Lauf.
 
 ## Abhängigkeiten im Build

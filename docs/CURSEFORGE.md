@@ -1,0 +1,30 @@
+# Create Bugfixes
+
+**Fixes known, still-open bugs in Create 6.0.10 for Minecraft 1.21.1 (NeoForge) — without changing Create itself.**
+
+Every fix targets one reported issue on the [Create issue tracker](https://github.com/Creators-of-Create/Create/issues). Fixes that Create ships itself are removed again in later versions of this mod.
+
+## Fixed so far
+
+**Threshold Switch**
+- [#7583](https://github.com/Creators-of-Create/Create/issues/7583) — Thresholds no longer reset to 1 item / 1 stack when the observed inventory is removed (e.g. a Portable Storage Interface disconnects).
+- [#7688](https://github.com/Creators-of-Create/Create/issues/7688) — The maximum capacity is correct with non-stackable items inside.
+- [#9489](https://github.com/Creators-of-Create/Create/issues/9489) — Filling a chest with 16-stackables no longer permanently changes your settings.
+- [#9490](https://github.com/Creators-of-Create/Create/issues/9490) — "Stacks" mode counts real stacks: 16 ender pearls or 1 sword = 1 stack.
+
+> In "Items" mode every slot now always counts as 64 items. Use "Stacks" mode to detect full containers of unstackable items.
+
+**Tags**
+- [#10674](https://github.com/Creators-of-Create/Create/issues/10674) — The Controller Rail is now part of `#minecraft:rails`.
+
+More fixes are planned — see the [to-do list on GitHub](https://github.com/Blaublue1303/create-bugfixes/blob/main/TODO.md).
+
+## Requirements
+- Minecraft 1.21.1
+- NeoForge 21.1.219 or newer
+- Create 6.0.10 (6.0.x)
+
+Install on **both server and client**.
+
+## Found a bug?
+Report it on [GitHub](https://github.com/Blaublue1303/create-bugfixes/issues). Not affiliated with the Create team.
