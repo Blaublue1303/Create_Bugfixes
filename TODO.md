@@ -1,0 +1,77 @@
+# To-Do: Create-Bugs, die dieses Addon fixen soll
+
+Stand der Recherche: 22.11.2026. Grundlage sind die offenen Issues mit dem Label `type: bug`
+im [Create-Issue-Tracker](https://github.com/Creators-of-Create/Create/issues), gefiltert auf 1.21.1.
+Zielversion: **Create 6.0.10, Minecraft 1.21.1, NeoForge 21.1.x**.
+
+**Vor jedem Fix prüfen:** Ist der Bug auf dem Branch `mc1.21.1/dev` (kommendes Create 6.0.11)
+schon behoben? Dann nur fixen, wenn sich das Warten nicht lohnt, und den Mixin später wieder entfernen.
+
+Legende: 🟥 Server-Stabilität oder Item-Verlust/Dupe · 🟧 Logikfehler im Spiel · 🟨 Komfort
+Aufwand: S = Tag/Datapack oder ein kleiner Mixin, M = ein bis zwei Mixins mit etwas Logik, L = größerer Eingriff.
+
+## Priorität 1: Server-Stabilität, Dupes und Item-Verlust
+
+- [ ] 🟥 **#8446 Spieler werden gekickt (`create:contraption_seat…` Payload lässt sich nicht kodieren)** · M
+  Tritt in der Nähe von Zügen mit Sitzen auf. Ansatz: Encoder des Seat-Pakets absichern (null/entfernte Entity abfangen) bzw. das Paket gar nicht erst senden, wenn die Daten ungültig sind.
+  https://github.com/Creators-of-Create/Create/issues/8446
+- [ ] 🟥 **#10826 Zug mit sitzendem Spieler durch ein Portal lässt den Server einfrieren** · L
+  Ansatz: Dimensionswechsel des Zuges abfangen und sitzende Passagiere vorher absteigen lassen bzw. die Endlosschleife finden (Log aus dem Issue analysieren).
+  https://github.com/Creators-of-Create/Create/issues/10826
+- [ ] 🟥 **#10730 Speicherleck durch Funnels (Cobblestone-Farm)** · M
+  Nachfolger von #7023. Ansatz: Heap-Dump mit einer Funnel-Farm aufnehmen, die wachsende Collection finden und dort aufräumen.
+  https://github.com/Creators-of-Create/Create/issues/10730
+- [ ] 🟥 **#8082 Item-Dupe mit Factory Gauge und Repackager** · M
+  https://github.com/Creators-of-Create/Create/issues/8082
+- [ ] 🟥 **#10117 Erstes Umsetzen eines Zuges mit dem Schraubenschlüssel löscht ein Item aus dem Inventar** · M (bestätigt)
+  https://github.com/Creators-of-Create/Create/issues/10117
+- [ ] 🟥 **#10516 Phantom-Überlastung (Stress) nach dem Neuladen der Welt** · M
+  https://github.com/Creators-of-Create/Create/issues/10516
+- [ ] 🟥 **#8469 Stock Link setzt sich zurück und bestellt doppelt** · M
+  https://github.com/Creators-of-Create/Create/issues/8469
+
+## Priorität 2: Logikfehler
+
+### Threshold Switch (ein Cluster, gut zusammen zu fixen)
+- [ ] 🟧 **#7583** Setzt sich auf 1 Item/1 Stack zurück, wenn die Quelle fehlt; UI-Absturz ohne Quelle (bestätigt) · M
+- [ ] 🟧 **#7688** Zeigt bei nicht stapelbaren Items die falsche Maximalkapazität (bestätigt) · S
+- [ ] 🟧 **#9489** Einstellungen ändern sich dauerhaft, wenn der Container mit nicht stapelbaren Items gefüllt war · S
+- [ ] 🟧 **#9490** Modus „Stacks“ zählt 64er-Pakete statt echter Stacks · S
+- [ ] 🟧 **#10779** Beachtet beim Filtern von Packages die ItemStack-Daten nicht · S
+  Ansatz: Kapazität und Füllstand in `ThresholdSwitchBlockEntity` mit `getMaxStackSize()` pro Slot berechnen und gespeicherte Schwellwerte nicht bei Kapazitätsänderung überschreiben.
+
+### Logistik (Frogport, Packager, Factory Gauge)
+- [ ] 🟧 **#7680** Package dreht sich endlos, wenn ein Frogport voll ist, obwohl spätere frei wären · M
+- [ ] 🟧 **#7743** Frogport auf einem Packager schickt Packages mit eigener Adresse trotzdem los · S
+- [ ] 🟧 **#9869 / #9835** Packager entpackt Packages mit mehreren Items nicht auf Belts · M
+- [ ] 🟧 **#8430** Factory Gauges verlieren Verbindungen, wenn sie Teil einer Contraption werden · L
+- [ ] 🟧 **#10336** Factory Gauge akzeptiert keine Filter als Ziel-Item · M
+
+### Bewegung und Kinetik
+- [ ] 🟧 **#8081** Gearbox wird von Sticky Mechanical Piston nicht zurückgezogen (bestätigt) · S
+- [ ] 🟧 **#8087** Potato-Cannon-Projektile ignorieren die Schwerkraft nach oben (bestätigt) · S
+- [ ] 🟧 **#10788** Deployer leert ein Basin nicht, wenn er von der Seite kommt · S
+
+### Schematics
+- [ ] 🟧 **#9174** Schematic-Rotation dreht die Filter von Brass Tunnels nicht mit · M
+- [ ] 🟧 **#8749** Frogports verlieren Name, Ziel und Einstellungen beim Platzieren per Schematic · M
+
+## Priorität 3: Komfort und Kompatibilität
+
+- [x] 🟨 **#10674** Controller Rail fehlt im Item-Tag `#minecraft:rails` · S
+  Erledigt per Tag: `src/main/resources/data/minecraft/tags/item/rails.json`.
+- [ ] 🟨 **#10890** Copycat befüllen erhöht `Stats.ITEM_USED` nicht, daher füllen Auto-Refill-Mods die Hand nicht nach · S
+  Ansatz: Nach dem Befüllen `player.awardStat(Stats.ITEM_USED.get(item))` aufrufen.
+
+## Bewusst nicht im Scope
+
+- Schon als „fixed in next release“ markiert: #8761 (Toolbox in Vaults), #7681 (Weighted Ejector + Brass Funnel), #7724 (Mixer gibt Eimer nicht zurück), #9828 (Zug-GUI unter Rüstungsleiste), #8454 (Pipe-Fenster auf macOS), #10255 (Dupe mit Sable).
+- Treiber- oder modspezifische Rendering-Probleme, z. B. #7577 (Intel-iGPU).
+- Bugs, die nur mit einer bestimmten Fremd-Mod auftreten (#8258, #9241, #10067, #10852), außer sie betreffen unseren Server.
+
+## Arbeitsweise pro Bug
+
+1. Bug in einer Testwelt mit nur Create nachstellen.
+2. Ursache in den Create-Quellen (`mc1.21.1/dev`) finden.
+3. Fix als Mixin unter `io.github.blaublue1303.createfixes.mixin` schreiben, eine Klasse pro Bug, Name mit Issue-Nummer (z. B. `Issue7688ThresholdSwitchMixin`).
+4. Mixin in `createfixes.mixins.json` eintragen und in der README-Tabelle abhaken.

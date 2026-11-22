@@ -1,1 +1,52 @@
-# Create_Bugfixes
+# Create Bugfixes
+
+Ein NeoForge-Addon für **Create 6.0.10** auf **Minecraft 1.21.1**, das bekannte, noch offene Create-Bugs
+behebt, ohne Create selbst zu verändern. Die Fixes sind Mixins in Create-Klassen oder Daten-Tags.
+
+Was geplant ist und was schon erledigt ist, steht in **[TODO.md](TODO.md)**.
+
+## Stand
+
+| Issue | Problem | Status |
+|---|---|---|
+| [#10674](https://github.com/Creators-of-Create/Create/issues/10674) | Controller Rail fehlt im Tag `#minecraft:rails` | ✅ per Item-Tag |
+| alle weiteren | siehe [TODO.md](TODO.md) | offen |
+
+## Voraussetzungen
+
+- Minecraft 1.21.1
+- NeoForge 21.1.219 oder neuer
+- Create 6.0.10 (6.0.x)
+
+Die Mod muss auf Server **und** Client installiert sein, sobald sie Client-Fixes enthält.
+Reine Server-Fixes funktionieren auch nur auf dem Server.
+
+## Bauen
+
+Java 21 wird benötigt.
+
+```bash
+./gradlew build          # Jar landet in build/libs/
+./gradlew runClient      # Testclient mit Create
+./gradlew runServer      # Testserver mit Create
+```
+
+Jeder Push baut die Mod außerdem per GitHub Actions; das fertige Jar hängt dann als Artefakt am Workflow-Lauf.
+
+## Abhängigkeiten im Build
+
+- Create kommt über das Modrinth-Maven (`maven.modrinth:create:UjX6dr61` = 6.0.10+mc1.21.1).
+- Ponder, Flywheel und Registrate werden nur zum Kompilieren eingebunden; zur Laufzeit liefert Create sie per jarJar mit.
+- Gemappt wird mit Mojang-Namen plus Parchment (Parameternamen).
+
+## Einen Fix hinzufügen
+
+1. Bug in einer Testwelt mit nur Create nachstellen.
+2. Prüfen, ob er auf `mc1.21.1/dev` (kommendes Create 6.0.11) schon behoben ist.
+3. Mixin unter `src/main/java/io/github/blaublue1303/createfixes/mixin/` anlegen, eine Klasse pro Bug, z. B. `Issue7688ThresholdSwitchMixin`.
+4. Klasse in `src/main/resources/createfixes.mixins.json` eintragen.
+5. TODO.md und die Tabelle oben abhaken.
+
+## Lizenz
+
+MIT. Create selbst steht ebenfalls unter MIT.
