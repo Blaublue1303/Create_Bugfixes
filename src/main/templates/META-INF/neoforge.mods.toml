@@ -1,7 +1,7 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
-issueTrackerURL="https://github.com/Blaublue1303/create-bugfixes/issues"
+issueTrackerURL="https://github.com/Blaublue1303/Create_Bugfixes/issues"
 
 [[mods]]
 modId="${mod_id}"

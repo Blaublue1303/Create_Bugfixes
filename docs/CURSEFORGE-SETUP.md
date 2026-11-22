@@ -10,8 +10,8 @@ https://authors.curseforge.com/ → Create a project → Minecraft → Mods
 | Beschreibung | Inhalt von `docs/CURSEFORGE.md` |
 | Hauptkategorie | Miscellaneous (Neben: Technology, Utility & QoL) |
 | Lizenz | MIT |
-| Source-Link | https://github.com/Blaublue1303/create-bugfixes |
-| Issues-Link | https://github.com/Blaublue1303/create-bugfixes/issues |
+| Source-Link | https://github.com/Blaublue1303/Create_Bugfixes |
+| Issues-Link | https://github.com/Blaublue1303/Create_Bugfixes/issues |
 | Abhängigkeit | Create (Required) |
 
 CurseForge prüft neue Projekte manuell, das dauert meist ein bis zwei Tage.

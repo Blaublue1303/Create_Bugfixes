@@ -17,7 +17,7 @@ Every fix targets one reported issue on the [Create issue tracker](https://githu
 **Tags**
 - [#10674](https://github.com/Creators-of-Create/Create/issues/10674) — The Controller Rail is now part of `#minecraft:rails`.
 
-More fixes are planned — see the [to-do list on GitHub](https://github.com/Blaublue1303/create-bugfixes/blob/main/TODO.md).
+More fixes are planned — see the [to-do list on GitHub](https://github.com/Blaublue1303/Create_Bugfixes/blob/main/TODO.md).
 
 ## Requirements
 - Minecraft 1.21.1
@@ -27,4 +27,4 @@ More fixes are planned — see the [to-do list on GitHub](https://github.com/Bla
 Install on **both server and client**.
 
 ## Found a bug?
-Report it on [GitHub](https://github.com/Blaublue1303/create-bugfixes/issues). Not affiliated with the Create team.
+Report it on [GitHub](https://github.com/Blaublue1303/Create_Bugfixes/issues). Not affiliated with the Create team.
