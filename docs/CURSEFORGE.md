@@ -1,5 +1,7 @@
 # Create Bugfixes
 
+> **AI disclosure:** This mod was made with the help of AI (Claude by Anthropic). Research, code, mixins and texts were largely written by the AI and are reviewed and published by Blaublue1303.
+
 **Fixes known, still-open bugs in Create 6.0.10 for Minecraft 1.21.1 (NeoForge) — without changing Create itself.**
 
 Every fix targets one reported issue on the [Create issue tracker](https://github.com/Creators-of-Create/Create/issues). Fixes that Create ships itself are removed again in later versions of this mod.

@@ -1,5 +1,7 @@
 # Create Bugfixes
 
+> **Hinweis zu KI:** Dieses Projekt wurde mit KI-Unterstützung (Claude von Anthropic) erstellt. Recherche, Code, Mixins und Texte stammen zu großen Teilen von der KI und werden von Blaublue1303 geprüft und veröffentlicht.
+
 Ein NeoForge-Addon für **Create 6.0.10** auf **Minecraft 1.21.1**, das bekannte, noch offene Create-Bugs
 behebt, ohne Create selbst zu verändern. Die Fixes sind Mixins in Create-Klassen oder Daten-Tags.
 

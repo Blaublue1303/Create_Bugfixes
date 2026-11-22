@@ -25,7 +25,7 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           files: build/libs/!(*-@(dev|sources|javadoc)).jar
-          name: Create Bugfixes ${{ github.ref_name }}
+          name: Create Bugfixes ${{ github.ref_name }} (AI-assisted)
           changelog-file: CHANGELOG.md
           loaders: neoforge
           game-versions: 1.21.1
@@ -38,7 +38,7 @@ jobs:
           curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID }}
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           files: build/libs/!(*-@(dev|sources|javadoc)).jar
-          name: Create Bugfixes ${{ github.ref_name }}
+          name: Create Bugfixes ${{ github.ref_name }} (AI-assisted)
           version-type: beta
           changelog-file: CHANGELOG.md
           loaders: neoforge

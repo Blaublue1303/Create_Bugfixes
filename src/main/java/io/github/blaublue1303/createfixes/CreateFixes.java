@@ -8,6 +8,8 @@ import org.slf4j.Logger;
 /**
  * Einstiegspunkt von Create Bugfixes.
  *
+ * <p>Mit KI-Unterstuetzung (Claude von Anthropic) erstellt.
+ *
  * Die eigentlichen Fixes liegen als Mixins in {@code io.github.blaublue1303.createfixes.mixin}
  * (eine Klasse pro Create-Issue) oder als Daten-Tags unter {@code src/main/resources/data}.
  * Die Liste der geplanten Fixes steht in TODO.md.

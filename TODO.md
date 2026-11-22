@@ -1,5 +1,7 @@
 # To-Do: Create-Bugs, die dieses Addon fixen soll
 
+> **Hinweis zu KI:** Dieses Projekt wurde mit KI-Unterstützung (Claude von Anthropic) erstellt. Recherche, Code, Mixins und Texte stammen zu großen Teilen von der KI und werden von Blaublue1303 geprüft und veröffentlicht.
+
 Stand der Recherche: 22.11.2026. Grundlage sind die offenen Issues mit dem Label `type: bug`
 im [Create-Issue-Tracker](https://github.com/Creators-of-Create/Create/issues), gefiltert auf 1.21.1.
 Zielversion: **Create 6.0.10, Minecraft 1.21.1, NeoForge 21.1.x**.

@@ -6,7 +6,7 @@ https://authors.curseforge.com/ → Create a project → Minecraft → Mods
 | Feld | Wert |
 |---|---|
 | Name | Create Bugfixes |
-| Summary | Fixes known bugs in Create 6.0.10 for Minecraft 1.21.1 (NeoForge). |
+| Summary | Fixes known bugs in Create 6.0.10 for Minecraft 1.21.1 (NeoForge). Made with AI assistance. |
 | Beschreibung | Inhalt von `docs/CURSEFORGE.md` |
 | Hauptkategorie | Miscellaneous (Neben: Technology, Utility & QoL) |
 | Lizenz | MIT |
