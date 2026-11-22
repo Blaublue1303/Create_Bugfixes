@@ -4,7 +4,7 @@ Stand der Recherche: 22.11.2026. Grundlage sind die offenen Issues mit dem Label
 im [Create-Issue-Tracker](https://github.com/Creators-of-Create/Create/issues), gefiltert auf 1.21.1.
 Zielversion: **Create 6.0.10, Minecraft 1.21.1, NeoForge 21.1.x**.
 
-**Vor jedem Fix prüfen:** Ist der Bug auf dem Branch `mc1.21.1/dev` (kommendes Create 6.0.11)
+**Vor jedem Fix prüfen** (wichtig, #8446 war schon behoben): Ist der Bug auf dem Branch `mc1.21.1/dev` (kommendes Create 6.0.11)
 schon behoben? Dann nur fixen, wenn sich das Warten nicht lohnt, und den Mixin später wieder entfernen.
 
 Legende: 🟥 Server-Stabilität oder Item-Verlust/Dupe · 🟧 Logikfehler im Spiel · 🟨 Komfort
@@ -12,9 +12,8 @@ Aufwand: S = Tag/Datapack oder ein kleiner Mixin, M = ein bis zwei Mixins mit et
 
 ## Priorität 1: Server-Stabilität, Dupes und Item-Verlust
 
-- [ ] 🟥 **#8446 Spieler werden gekickt (`create:contraption_seat…` Payload lässt sich nicht kodieren)** · M
-  Tritt in der Nähe von Zügen mit Sitzen auf. Ansatz: Encoder des Seat-Pakets absichern (null/entfernte Entity abfangen) bzw. das Paket gar nicht erst senden, wenn die Daten ungültig sind.
-  https://github.com/Creators-of-Create/Create/issues/8446
+- [x] ~~🟥 **#8446 Spieler werden gekickt (`create:contraption_seat_mapping`, ConcurrentModificationException)**~~
+  **In Create 6.0.10 schon behoben**, Issue ist nur nicht geschlossen: `ContraptionSeatMappingPacket` kopiert die Map jetzt mit `Map.copyOf`. Gemeldet wurde es für 6.0.4. Kein Fix nötig.
 - [ ] 🟥 **#10826 Zug mit sitzendem Spieler durch ein Portal lässt den Server einfrieren** · L
   Ansatz: Dimensionswechsel des Zuges abfangen und sitzende Passagiere vorher absteigen lassen bzw. die Endlosschleife finden (Log aus dem Issue analysieren).
   https://github.com/Creators-of-Create/Create/issues/10826
@@ -33,12 +32,13 @@ Aufwand: S = Tag/Datapack oder ein kleiner Mixin, M = ein bis zwei Mixins mit et
 ## Priorität 2: Logikfehler
 
 ### Threshold Switch (ein Cluster, gut zusammen zu fixen)
-- [ ] 🟧 **#7583** Setzt sich auf 1 Item/1 Stack zurück, wenn die Quelle fehlt; UI-Absturz ohne Quelle (bestätigt) · M
-- [ ] 🟧 **#7688** Zeigt bei nicht stapelbaren Items die falsche Maximalkapazität (bestätigt) · S
-- [ ] 🟧 **#9489** Einstellungen ändern sich dauerhaft, wenn der Container mit nicht stapelbaren Items gefüllt war · S
-- [ ] 🟧 **#9490** Modus „Stacks“ zählt 64er-Pakete statt echter Stacks · S
+- [x] 🟧 **#7583** Setzt sich auf 1 Item/1 Stack zurück, wenn die Quelle fehlt; UI-Absturz ohne Quelle (bestätigt) · M
+- [x] 🟧 **#7688** Zeigt bei nicht stapelbaren Items die falsche Maximalkapazität (bestätigt) · S
+- [x] 🟧 **#9489** Einstellungen ändern sich dauerhaft, wenn der Container mit nicht stapelbaren Items gefüllt war · S
+- [x] 🟧 **#9490** Modus „Stacks“ zählt 64er-Pakete statt echter Stacks · S
 - [ ] 🟧 **#10779** Beachtet beim Filtern von Packages die ItemStack-Daten nicht · S
-  Ansatz: Kapazität und Füllstand in `ThresholdSwitchBlockEntity` mit `getMaxStackSize()` pro Slot berechnen und gespeicherte Schwellwerte nicht bei Kapazitätsänderung überschreiben.
+  Erledigt (ungetestet): `ThresholdSwitchCapacityMixin` zählt jeden Slot immer mit voller Kapazität und im Modus „Stacks“ jedes Item als Anteil eines vollen Stacks. `client.ThresholdSwitchScreenMixin` überschreibt die Schwellwerte nicht mehr, solange kein Ziel-Inventar da ist. Offen bleibt #10779.
+  Nebenwirkung: Im Modus „Items“ ist das Maximum jetzt immer Slots × 64, auch bei Schwertern. Wer volle Kisten mit nicht stapelbaren Items erkennen will, nimmt den Modus „Stacks“.
 
 ### Logistik (Frogport, Packager, Factory Gauge)
 - [ ] 🟧 **#7680** Package dreht sich endlos, wenn ein Frogport voll ist, obwohl spätere frei wären · M
