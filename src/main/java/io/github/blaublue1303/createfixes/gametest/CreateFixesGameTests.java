@@ -89,6 +89,38 @@ public final class CreateFixesGameTests {
 		helper.succeed();
 	}
 
+	/**
+	 * Create #7688 / #9490: in "Stacks" mode 9 swords and 9 x 16 ender pearls are 18 of 27 stacks. Found by the
+	 * showcase run: an earlier version of the fix only changed the maximum, Create still clamped the old item count.
+	 */
+	@GameTest(template = EMPTY, timeoutTicks = 100)
+	public static void thresholdSwitchCountsRealStacks(GameTestHelper helper) {
+		BlockPos chest = new BlockPos(1, 1, 1);
+		BlockPos switchPos = chest.south();
+		helper.setBlock(chest, Blocks.CHEST);
+		helper.setBlock(switchPos, AllBlocks.THRESHOLD_SWITCH.getDefaultState()
+			.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH)
+			.setValue(com.simibubi.create.content.redstone.DirectedDirectionalBlock.TARGET,
+				net.minecraft.world.level.block.state.properties.AttachFace.WALL));
+		helper.runAfterDelay(5, () -> {
+			var sw = (com.simibubi.create.content.redstone.thresholdSwitch.ThresholdSwitchBlockEntity) helper.getBlockEntity(switchPos);
+			sw.inStacks = true;
+			var box = (net.minecraft.world.level.block.entity.ChestBlockEntity) helper.getBlockEntity(chest);
+			for (int i = 0; i < 9; i++) {
+				box.setItem(i, new ItemStack(Items.DIAMOND_SWORD));
+				box.setItem(9 + i, new ItemStack(Items.ENDER_PEARL, 16));
+			}
+			box.setChanged();
+			sw.updateCurrentLevel();
+			helper.assertTrue(sw.currentMaxLevel == 27 * 64, "max should be 1728 but is " + sw.currentMaxLevel);
+			helper.assertTrue(sw.currentLevel == 18 * 64, "level should be 1152 (18 stacks) but is " + sw.currentLevel);
+			sw.inStacks = false;
+			sw.updateCurrentLevel();
+			helper.assertTrue(sw.currentLevel == 9 + 9 * 16, "items mode should count 153 items but is " + sw.currentLevel);
+			helper.succeed();
+		});
+	}
+
 	/** Create #9174: rotating a Brass Tunnel moves its side filters along. */
 	@GameTest(template = EMPTY)
 	public static void brassTunnelFiltersRotate(GameTestHelper helper) {
