@@ -77,7 +77,7 @@ public final class CreateFixesGameTests {
 		// network packets to the mock connection and crashes the test server.
 		ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(),
 			new GameProfile(UUID.randomUUID(), "createfixes_test"), ClientInformation.createDefault());
-		player.moveTo(helper.absoluteVec(Vec3.atCenterOf(pos).add(0, 1, 0)));
+		player.setPos(helper.absoluteVec(Vec3.atCenterOf(pos).add(0, 1, 0)));
 		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STONE));
 		int before = player.getStats().getValue(Stats.ITEM_USED.get(Items.STONE));
 
