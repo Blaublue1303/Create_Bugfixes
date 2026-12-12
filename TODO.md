@@ -60,7 +60,7 @@ Aufwand: S = Tag/Datapack oder ein kleiner Mixin, M = ein bis zwei Mixins mit et
   Im Code (`DeployerHandler`, `BasinBlock#useItemOn`) keine Ursache gefunden: Ray und Basin-Form passen. Braucht Debugging im Spiel.
 
 ### Schematics
-- [x] 🟧 **#9174** Schematic-Rotation dreht die Filter von Brass Tunnels nicht mit · M → `fix/Issue9174BrassTunnelRotation` (ungetestet), über Creates `MovedBlockTransformerRegistries`, also ohne Mixin. Dreht Seiten, Klappen und Filter mit; hilft auch bei gedrehten Contraptions.
+- [x] 🟧 **#9174** Schematic-Rotation dreht die Filter von Brass Tunnels nicht mit · M → `fix/Issue9174BrassTunnelRotation` (Game-Test grün), über Creates `MovedBlockTransformerRegistries`, also ohne Mixin. Dreht Seiten, Klappen und Filter mit; hilft auch bei gedrehten Contraptions.
 - [ ] 🟧 **#8749** Frogports verlieren Name, Ziel und Einstellungen beim Platzieren per Schematic · M
   Zurückgestellt: Frogports stehen nicht im Tag `create:safe_nbt`. Ein `SafeNbtWriter` für Adresse und Ziel wäre machbar, aber das Ziel (Position und Winkel auf der Kette) müsste bei gedrehten Schematics mitgedreht werden. Größer als gedacht, eher L.
 
@@ -69,7 +69,7 @@ Aufwand: S = Tag/Datapack oder ein kleiner Mixin, M = ein bis zwei Mixins mit et
 - [x] 🟨 **#10674** Controller Rail fehlt im Item-Tag `#minecraft:rails` · S
   Erledigt per Tag: `src/main/resources/data/minecraft/tags/item/rails.json`.
 - [x] 🟨 **#10890** Copycat befüllen erhöht `Stats.ITEM_USED` nicht, daher füllen Auto-Refill-Mods die Hand nicht nach · S
-  → `Issue10890CopycatItemUsedMixin` (ungetestet). Statt in das Lambda zu greifen, merkt sich der Mixin die Stackgröße am Anfang von `useItemOn` und `setPlacedBy` und vergibt den Stat, wenn sie gesunken ist.
+  → `Issue10890CopycatItemUsedMixin` (Game-Test grün). Statt in das Lambda zu greifen, merkt sich der Mixin die Stackgröße am Anfang von `useItemOn` und `setPlacedBy` und vergibt den Stat, wenn sie gesunken ist.
 
 ## Bewusst nicht im Scope
 

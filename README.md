@@ -18,8 +18,8 @@ Was geplant ist und was schon erledigt ist, steht in **[TODO.md](TODO.md)**.
 | [#8081](https://github.com/Creators-of-Create/Create/issues/8081) | Sticky Mechanical Piston zieht Gearboxen nicht zurück | ✅ Mixin (ungetestet) |
 | [#8087](https://github.com/Creators-of-Create/Create/issues/8087) | Potato-Cannon-Projektile ignorieren die Schwerkraft | ✅ Mixin (ungetestet) |
 | [#7743](https://github.com/Creators-of-Create/Create/issues/7743) | Frogport auf einem Packager schickt Packages mit eigener Adresse los | ✅ Mixin (ungetestet) |
-| [#9174](https://github.com/Creators-of-Create/Create/issues/9174) | Schematic-Rotation dreht die Filter von Brass Tunnels nicht mit | ✅ Create-API, kein Mixin (ungetestet) |
-| [#10890](https://github.com/Creators-of-Create/Create/issues/10890) | Copycat befüllen zählt nicht als „Item benutzt“ (Auto-Refill-Mods) | ✅ Mixin (ungetestet) |
+| [#9174](https://github.com/Creators-of-Create/Create/issues/9174) | Schematic-Rotation dreht die Filter von Brass Tunnels nicht mit | ✅ Create-API, kein Mixin (Game-Test grün) |
+| [#10890](https://github.com/Creators-of-Create/Create/issues/10890) | Copycat befüllen zählt nicht als „Item benutzt“ (Auto-Refill-Mods) | ✅ Mixin (Game-Test grün) |
 | alle weiteren | siehe [TODO.md](TODO.md) | offen |
 
 ## Voraussetzungen
@@ -44,6 +44,18 @@ Java 21 wird benötigt.
 Veröffentlichen auf GitHub und CurseForge: siehe [docs/CURSEFORGE-SETUP.md](docs/CURSEFORGE-SETUP.md).
 
 Jeder Push baut die Mod außerdem per GitHub Actions; das fertige Jar hängt dann als Artefakt am Workflow-Lauf.
+
+## Automatische Tests
+
+`./gradlew runGameTestServer` startet einen Server ohne Fenster, führt die Game-Tests aus
+`src/main/java/.../gametest/` aus und beendet sich wieder. Das läuft bei jedem Push im CI mit und prüft:
+
+- dass alle Server-Mixins noch auf Create passen (jede Zielklasse wird geladen; ein Mixin, der nicht mehr greift, lässt den Test scheitern),
+- #10890: Copycat befüllen erhöht `Stats.ITEM_USED`,
+- #9174: Ein gedrehter Brass Tunnel nimmt seine Filter mit.
+
+„Ungetestet“ in der Tabelle heißt: Der Mixin greift laut Game-Test, das Verhalten im Spiel ist aber noch nicht ausprobiert.
+Der Client-Mixin für den Threshold-Switch-Bildschirm wird vom Server-Test nicht erfasst.
 
 ## Abhängigkeiten im Build
 
