@@ -4,13 +4,13 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 CAPTIONS = {
-    "createfixes-scene.png": "Threshold Switch counting real stacks, Copycat blocks and the Controller Rail, with Create Bugfixes",
-    "createfixes-threshold-switch.png": "Stacks mode: 9 swords + 9x16 ender pearls = 18 of 27 stacks (Create issues #7688, #9489, #9490)",
+    "createfixes-scene.png": "Threshold Switch on a chest with swords and ender pearls",
+    "createfixes-threshold-switch.png": "Stacks mode counts real stacks: 1 sword or 16 ender pearls = 1 stack",
 }
 
 src, dst = Path(sys.argv[1]), Path(sys.argv[2])
 dst.mkdir(parents=True, exist_ok=True)
-font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 30)
+font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 28)
 for png in sorted(src.glob("*.png")):
     img = Image.open(png).convert("RGB")
     caption = CAPTIONS.get(png.name)

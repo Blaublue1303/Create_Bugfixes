@@ -3,7 +3,6 @@ package io.github.blaublue1303.createfixes.client;
 import java.util.UUID;
 
 import com.simibubi.create.AllBlocks;
-import com.simibubi.create.content.decoration.copycat.CopycatBlockEntity;
 import com.simibubi.create.content.redstone.thresholdSwitch.ThresholdSwitchBlockEntity;
 import com.simibubi.create.content.redstone.thresholdSwitch.ThresholdSwitchScreen;
 
@@ -32,8 +31,6 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
-import net.minecraft.world.level.block.state.properties.RailShape;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -91,6 +88,10 @@ public final class ShowcaseClient {
                     }
                 }
                 case WORLD -> {
+                    if (ticks == 40) {
+                        IntegratedServer server = mc.getSingleplayerServer();
+                        server.execute(() -> configureSwitch(server.overworld()));
+                    }
                     if (ticks == 100) {
                         mc.options.hideGui = true;
                     }
@@ -101,6 +102,7 @@ public final class ShowcaseClient {
                     if (ticks == 110 && mc.level.getBlockEntity(switchPos) instanceof ThresholdSwitchBlockEntity be) {
                         mc.setScreen(new ThresholdSwitchScreen(be));
                         next(Phase.SWITCH_SCREEN);
+                        moveMouse(mc, 0, 0);
                     }
                     if (ticks > 200) {
                         CreateFixes.LOGGER.error("[showcase] threshold switch not found on the client");
@@ -133,9 +135,9 @@ public final class ShowcaseClient {
     }
 
     /**
-     * Four blocks north of the player: a chest with swords and ender pearls watched by a Threshold Switch in "Stacks"
-     * mode (#7688, #9489, #9490) with a lamp, Copycat Steps and Panels (#10890) and a track with a Controller Rail
-     * (#10674).
+     * Three blocks north of the player: a chest with 9 swords and 9 x 16 ender pearls, watched by a Threshold Switch in
+     * "Stacks" mode with a lamp next to it (#7688, #9489, #9490). The switch is configured later, once its behaviours
+     * have found the chest.
      */
     private static void buildScene(ServerPlayer player) {
         ServerLevel level = player.serverLevel();
@@ -145,8 +147,7 @@ public final class ShowcaseClient {
         BlockPos o = player.blockPosition();
         origin = o;
 
-        // Chest with 9 swords and 9 x 16 ender pearls: 18 of 27 stacks with the fix.
-        BlockPos chest = o.offset(-3, 0, -5);
+        BlockPos chest = o.offset(0, 0, -3);
         level.setBlock(chest, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH), 3);
         if (level.getBlockEntity(chest) instanceof ChestBlockEntity box) {
             for (int i = 0; i < 9; i++) {
@@ -160,47 +161,43 @@ public final class ShowcaseClient {
                 .setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH)
                 .setValue(com.simibubi.create.content.redstone.DirectedDirectionalBlock.TARGET, AttachFace.WALL), 3);
         level.setBlock(switchPos.east(), Blocks.REDSTONE_LAMP.defaultBlockState(), 3);
-        level.setBlock(chest.below(), Blocks.POLISHED_ANDESITE.defaultBlockState(), 3);
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -4; dz <= -1; dz++) {
+                level.setBlock(o.offset(dx, -1, dz), Blocks.POLISHED_ANDESITE.defaultBlockState(), 3);
+            }
+        }
+        CreateFixes.LOGGER.info("[showcase] switch block: {}", level.getBlockState(switchPos));
+        player.teleportTo(level, o.getX() + 2.6, o.getY(), o.getZ() + 0.4, 145, 28);
+    }
+
+    private static void configureSwitch(ServerLevel level) {
         if (level.getBlockEntity(switchPos) instanceof ThresholdSwitchBlockEntity be) {
             be.inStacks = true;
+            be.updateCurrentLevel();
             be.onWhenAbove = 16;
             be.offWhenBelow = 8;
             be.updateCurrentLevel();
             be.sendData();
-        }
-
-        // Copycat Steps and Panels made of oak planks and andesite.
-        BlockState step = AllBlocks.COPYCAT_STEP.getDefaultState();
-        BlockState panel = AllBlocks.COPYCAT_PANEL.getDefaultState().setValue(BlockStateProperties.FACING, Direction.SOUTH);
-        for (int dx = 0; dx < 3; dx++) {
-            placeCopycat(level, o.offset(dx, 0, -5), step, Blocks.OAK_PLANKS.defaultBlockState());
-            placeCopycat(level, o.offset(dx, 1, -5), panel, Blocks.POLISHED_ANDESITE.defaultBlockState());
-        }
-
-        // A short track with a Controller Rail in the middle.
-        for (int dx = 4; dx <= 8; dx++) {
-            BlockPos rail = o.offset(dx, 0, -5);
-            BlockState state = dx == 6
-                    ? AllBlocks.CONTROLLER_RAIL.getDefaultState().setValue(BlockStateProperties.RAIL_SHAPE_STRAIGHT, RailShape.EAST_WEST)
-                    : Blocks.RAIL.defaultBlockState().setValue(BlockStateProperties.RAIL_SHAPE, RailShape.EAST_WEST);
-            level.setBlock(rail, state, 3);
-        }
-        level.setBlock(o.offset(6, 0, -6), Blocks.REDSTONE_TORCH.defaultBlockState(), 3);
-
-        player.teleportTo(level, o.getX() + 2.5, o.getY() + 1.5, o.getZ() + 1.5, 180, 22);
-    }
-
-    private static void placeCopycat(ServerLevel level, BlockPos pos, BlockState copycat, BlockState material) {
-        level.setBlock(pos, copycat, 3);
-        if (level.getBlockEntity(pos) instanceof CopycatBlockEntity be) {
-            be.setMaterial(material);
-            be.setConsumedItem(new ItemStack(material.getBlock()));
+            CreateFixes.LOGGER.info("[showcase] switch: level {} of {} (stacks), state {}", be.currentLevel, be.currentMaxLevel,
+                    level.getBlockState(switchPos));
+        } else {
+            CreateFixes.LOGGER.error("[showcase] no threshold switch at {}: {}", switchPos, level.getBlockState(switchPos));
         }
     }
 
     private static void screenshot(Minecraft mc, String name) {
         Screenshot.grab(mc.gameDirectory, name, mc.getMainRenderTarget(), message -> {});
         CreateFixes.LOGGER.info("[showcase] screenshot {}", name);
+    }
+
+    /** Moves Minecraft's mouse through its cursor callback (as in the Big Create Auto Crafter smoke test), so no tooltip covers the GUI. */
+    private static void moveMouse(Minecraft mc, double x, double y) {
+        long window = mc.getWindow().getWindow();
+        org.lwjgl.glfw.GLFWCursorPosCallback callback = org.lwjgl.glfw.GLFW.glfwSetCursorPosCallback(window, null);
+        org.lwjgl.glfw.GLFW.glfwSetCursorPosCallback(window, callback);
+        if (callback != null) {
+            callback.invoke(window, x, y);
+        }
     }
 
     private static void next(Phase newPhase) {
