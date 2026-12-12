@@ -113,5 +113,8 @@ public abstract class ThresholdSwitchCapacityMixin {
 
 		currentMaxLevel = (int) Math.min(Integer.MAX_VALUE, max);
 		currentLevel = (int) Math.min(Integer.MAX_VALUE, level);
+		if (Boolean.getBoolean("createfixes.showcase"))
+			io.github.blaublue1303.createfixes.CreateFixes.LOGGER.info("[showcase] mixin recount: inStacks {}, level {}, max {}, slots {}",
+				inStacks, level, max, inv.getSlots());
 	}
 }
