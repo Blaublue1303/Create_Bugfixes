@@ -1,6 +1,9 @@
 package io.github.blaublue1303.createfixes.gametest;
 
 import java.util.List;
+import java.util.UUID;
+
+import com.mojang.authlib.GameProfile;
 
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
@@ -15,6 +18,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
@@ -23,6 +27,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -68,7 +73,11 @@ public final class CreateFixesGameTests {
 		BlockPos pos = new BlockPos(1, 1, 1);
 		helper.setBlock(pos, AllBlocks.COPYCAT_PANEL.getDefaultState());
 
-		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		// Not makeMockServerPlayerInLevel(): that joins the player list, and Create then tries to send
+		// network packets to the mock connection and crashes the test server.
+		ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(),
+			new GameProfile(UUID.randomUUID(), "createfixes_test"), ClientInformation.createDefault());
+		player.moveTo(helper.absoluteVec(Vec3.atCenterOf(pos).add(0, 1, 0)));
 		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STONE));
 		int before = player.getStats().getValue(Stats.ITEM_USED.get(Items.STONE));
 
