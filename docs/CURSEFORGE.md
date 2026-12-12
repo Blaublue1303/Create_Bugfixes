@@ -20,6 +20,13 @@ Every fix targets one reported issue on the [Create issue tracker](https://githu
 - [#8081](https://github.com/Creators-of-Create/Create/issues/8081) — Sticky Mechanical Pistons pull Gearboxes back when retracting.
 - [#8087](https://github.com/Creators-of-Create/Create/issues/8087) — Potato Cannon projectiles fall down again instead of flying upwards forever.
 
+**Logistics**
+- [#7743](https://github.com/Creators-of-Create/Create/issues/7743) — A Frogport sitting on a Packager no longer sends out packages addressed to itself; they stay in the Packager, as the Ponder scene describes.
+- [#9174](https://github.com/Creators-of-Create/Create/issues/9174) — Rotating or mirroring a schematic now rotates Brass Tunnel filters with it (also when a contraption is placed back down rotated).
+
+**Decoration**
+- [#10890](https://github.com/Creators-of-Create/Create/issues/10890) — Filling a Copycat block counts as using the item, so auto-refill mods (e.g. Inventory Tweaks) refill your hand.
+
 **Tags**
 - [#10674](https://github.com/Creators-of-Create/Create/issues/10674) — The Controller Rail is now part of `#minecraft:rails`.
 

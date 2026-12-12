@@ -6,7 +6,9 @@
   "mixins": [
     "ThresholdSwitchCapacityMixin",
     "PotatoProjectileGravityMixin",
-    "StickyPistonGearboxMixin"
+    "StickyPistonGearboxMixin",
+    "Issue10890CopycatItemUsedMixin",
+    "Issue7743FrogportOwnAddressMixin"
   ],
   "client": [
     "client.ThresholdSwitchScreenMixin"
