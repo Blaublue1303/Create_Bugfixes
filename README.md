@@ -22,6 +22,13 @@ Was geplant ist und was schon erledigt ist, steht in **[TODO.md](TODO.md)**.
 | [#10890](https://github.com/Creators-of-Create/Create/issues/10890) | Copycat befüllen zählt nicht als „Item benutzt“ (Auto-Refill-Mods) | ✅ Mixin (Game-Test grün) |
 | alle weiteren | siehe [TODO.md](TODO.md) | offen |
 
+## Screenshots
+
+Automatisch aufgenommen vom Showcase-Lauf (`.github/workflows/showcase.yml`, `ShowcaseClient`), Bilder auch für die CurseForge-Galerie.
+
+![Threshold Switch an einer Truhe](docs/screenshots/createfixes-scene.png)
+![Stacks-Modus zählt echte Stacks](docs/screenshots/createfixes-threshold-switch.png)
+
 ## Voraussetzungen
 
 - Minecraft 1.21.1
