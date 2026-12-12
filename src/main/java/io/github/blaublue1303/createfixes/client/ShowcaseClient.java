@@ -174,6 +174,9 @@ public final class ShowcaseClient {
             be.onWhenAbove = 16 * 64;
             be.offWhenBelow = 8 * 64;
             be.sendData();
+            CreateFixes.LOGGER.info("[showcase] switch set to stacks mode");
+        } else {
+            CreateFixes.LOGGER.error("[showcase] configure: no switch at {}", switchPos);
         }
         if (level.getBlockEntity(switchPos.north()) instanceof ChestBlockEntity box) {
             for (int i = 0; i < 9; i++) {
@@ -188,7 +191,7 @@ public final class ShowcaseClient {
         if (level.getBlockEntity(switchPos) instanceof ThresholdSwitchBlockEntity be) {
             be.updateCurrentLevel();
             be.sendData();
-            CreateFixes.LOGGER.info("[showcase] switch: level {} of {} (stacks), state {}", be.currentLevel, be.currentMaxLevel,
+            CreateFixes.LOGGER.info("[showcase] switch: level {} of {}, inStacks {}, state {}", be.currentLevel, be.currentMaxLevel, be.inStacks,
                     level.getBlockState(switchPos));
         } else {
             CreateFixes.LOGGER.error("[showcase] no threshold switch at {}: {}", switchPos, level.getBlockState(switchPos));
