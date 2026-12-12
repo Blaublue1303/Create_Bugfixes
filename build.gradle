@@ -53,6 +53,13 @@ neoForge {
             type = "gameTestServer"
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
+        // Pictures for the CurseForge page (needs a display, e.g. `xvfb-run ./gradlew runClientShowcase`), see ShowcaseClient.
+        clientShowcase {
+            client()
+            gameDirectory = project.file('run-showcase')
+            systemProperty 'createfixes.showcase', 'true'
+            programArguments.addAll('--width', '1600', '--height', '900')
+        }
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.INFO
