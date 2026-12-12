@@ -2,7 +2,7 @@
 
 > **Hinweis zu KI:** Dieses Projekt wurde mit KI-Unterstützung (Claude von Anthropic) erstellt. Recherche, Code, Mixins und Texte stammen zu großen Teilen von der KI und werden von Blaublue1303 geprüft und veröffentlicht.
 
-Stand der Recherche: 22.11.2026. Grundlage sind die offenen Issues mit dem Label `type: bug`
+Stand der Recherche: 22.11.2026, nachgeprüft am 12.12.2026 gegen `mc1.21.1/dev` (alle hier offenen Issues sind dort noch nicht behoben). Grundlage sind die offenen Issues mit dem Label `type: bug`
 im [Create-Issue-Tracker](https://github.com/Creators-of-Create/Create/issues), gefiltert auf 1.21.1.
 Zielversion: **Create 6.0.10, Minecraft 1.21.1, NeoForge 21.1.x**.
 
@@ -40,31 +40,36 @@ Aufwand: S = Tag/Datapack oder ein kleiner Mixin, M = ein bis zwei Mixins mit et
 - [x] 🟧 **#9489** Einstellungen ändern sich dauerhaft, wenn der Container mit nicht stapelbaren Items gefüllt war · S
 - [x] 🟧 **#9490** Modus „Stacks“ zählt 64er-Pakete statt echter Stacks · S
 - [ ] 🟧 **#10779** Beachtet beim Filtern von Packages die ItemStack-Daten nicht · S
+  Zurückgestellt: Ein Package im Filter wird in ganz Create bewusst zum Adressfilter (`PackageFilterItemStack`). Ein Fix nur für den Threshold Switch wäre eher ein neues Feature und würde Adressfilter dort kaputt machen.
   Erledigt (ungetestet): `ThresholdSwitchCapacityMixin` zählt jeden Slot immer mit voller Kapazität und im Modus „Stacks“ jedes Item als Anteil eines vollen Stacks. `client.ThresholdSwitchScreenMixin` überschreibt die Schwellwerte nicht mehr, solange kein Ziel-Inventar da ist. Offen bleibt #10779.
   Nebenwirkung: Im Modus „Items“ ist das Maximum jetzt immer Slots × 64, auch bei Schwertern. Wer volle Kisten mit nicht stapelbaren Items erkennen will, nimmt den Modus „Stacks“.
 
 ### Logistik (Frogport, Packager, Factory Gauge)
 - [ ] 🟧 **#7680** Package dreht sich endlos, wenn ein Frogport voll ist, obwohl spätere frei wären · M
-- [ ] 🟧 **#7743** Frogport auf einem Packager schickt Packages mit eigener Adresse trotzdem los · S
+  Zurückgestellt: Der Ausweg über `ChainConveyorBlockEntity`-Routing (Routing-Tabelle kennt volle Frogports nicht) ist ein größerer Eingriff.
+- [x] 🟧 **#7743** Frogport auf einem Packager schickt Packages mit eigener Adresse trotzdem los · S → `Issue7743FrogportOwnAddressMixin` (ungetestet). Ursache: `FrogportBlockEntity#tryPullingFrom` nimmt bei einem Packager ausdrücklich auch Packages mit eigener Adresse.
 - [ ] 🟧 **#9869 / #9835** Packager entpackt Packages mit mehreren Items nicht auf Belts · M
 - [ ] 🟧 **#8430** Factory Gauges verlieren Verbindungen, wenn sie Teil einer Contraption werden · L
 - [ ] 🟧 **#10336** Factory Gauge akzeptiert keine Filter als Ziel-Item · M
+  Zurückgestellt: eher ein Feature-Wunsch (Factory Gauge müsste Rezepte für Filter-Ziele auflösen).
 
 ### Bewegung und Kinetik
 - [x] 🟧 **#8081** Gearbox wird von Sticky Mechanical Piston nicht zurückgezogen (bestätigt) · S → `StickyPistonGearboxMixin` (ungetestet)
 - [x] 🟧 **#8087** Potato-Cannon-Projektile ignorieren die Schwerkraft nach oben (bestätigt) · S → `PotatoProjectileGravityMixin` (ungetestet). Ursache: seit MC 1.20.5 beschleunigt `AbstractHurtingProjectile` jedes Tick um `accelerationPower` = 0.1, mehr als Creates Schwerkraft von 0.05.
 - [ ] 🟧 **#10788** Deployer leert ein Basin nicht, wenn er von der Seite kommt · S
+  Im Code (`DeployerHandler`, `BasinBlock#useItemOn`) keine Ursache gefunden: Ray und Basin-Form passen. Braucht Debugging im Spiel.
 
 ### Schematics
-- [ ] 🟧 **#9174** Schematic-Rotation dreht die Filter von Brass Tunnels nicht mit · M
+- [x] 🟧 **#9174** Schematic-Rotation dreht die Filter von Brass Tunnels nicht mit · M → `fix/Issue9174BrassTunnelRotation` (ungetestet), über Creates `MovedBlockTransformerRegistries`, also ohne Mixin. Dreht Seiten, Klappen und Filter mit; hilft auch bei gedrehten Contraptions.
 - [ ] 🟧 **#8749** Frogports verlieren Name, Ziel und Einstellungen beim Platzieren per Schematic · M
+  Zurückgestellt: Frogports stehen nicht im Tag `create:safe_nbt`. Ein `SafeNbtWriter` für Adresse und Ziel wäre machbar, aber das Ziel (Position und Winkel auf der Kette) müsste bei gedrehten Schematics mitgedreht werden. Größer als gedacht, eher L.
 
 ## Priorität 3: Komfort und Kompatibilität
 
 - [x] 🟨 **#10674** Controller Rail fehlt im Item-Tag `#minecraft:rails` · S
   Erledigt per Tag: `src/main/resources/data/minecraft/tags/item/rails.json`.
-- [ ] 🟨 **#10890** Copycat befüllen erhöht `Stats.ITEM_USED` nicht, daher füllen Auto-Refill-Mods die Hand nicht nach · S
-  Ansatz: Nach dem Befüllen `player.awardStat(Stats.ITEM_USED.get(item))` aufrufen. Achtung: Das `shrink` steckt in einem Lambda in `CopycatBlock#useItemOn`, ein Mixin dort ist fragil.
+- [x] 🟨 **#10890** Copycat befüllen erhöht `Stats.ITEM_USED` nicht, daher füllen Auto-Refill-Mods die Hand nicht nach · S
+  → `Issue10890CopycatItemUsedMixin` (ungetestet). Statt in das Lambda zu greifen, merkt sich der Mixin die Stackgröße am Anfang von `useItemOn` und `setPlacedBy` und vergibt den Stat, wenn sie gesunken ist.
 
 ## Bewusst nicht im Scope
 

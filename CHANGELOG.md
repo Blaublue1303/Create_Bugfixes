@@ -8,3 +8,6 @@
 - Sticky Mechanical Pistons pull Gearboxes back again (Create #8081)
 - Potato Cannon projectiles obey gravity again (Create #8087)
 - Controller Rail added to `#minecraft:rails` (Create #10674)
+- A Frogport on top of a Packager no longer sends out packages addressed to itself (Create #7743)
+- Rotating or mirroring a schematic (or a contraption) now rotates Brass Tunnel filters too (Create #9174)
+- Filling a Copycat now counts as using the item, so auto-refill mods refill the hand (Create #10890)

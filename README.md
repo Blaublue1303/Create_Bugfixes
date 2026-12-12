@@ -3,7 +3,8 @@
 > **Hinweis zu KI:** Dieses Projekt wurde mit KI-Unterstützung (Claude von Anthropic) erstellt. Recherche, Code, Mixins und Texte stammen zu großen Teilen von der KI und werden von Blaublue1303 geprüft und veröffentlicht.
 
 Ein NeoForge-Addon für **Create 6.0.10** auf **Minecraft 1.21.1**, das bekannte, noch offene Create-Bugs
-behebt, ohne Create selbst zu verändern. Die Fixes sind Mixins in Create-Klassen oder Daten-Tags.
+behebt, ohne Create selbst zu verändern. Die Fixes sind Mixins in Create-Klassen, Registrierungen über
+Creates eigene API (`fix/`) oder Daten-Tags.
 
 Was geplant ist und was schon erledigt ist, steht in **[TODO.md](TODO.md)**.
 
@@ -16,6 +17,9 @@ Was geplant ist und was schon erledigt ist, steht in **[TODO.md](TODO.md)**.
 | [#7688](https://github.com/Creators-of-Create/Create/issues/7688), [#9489](https://github.com/Creators-of-Create/Create/issues/9489), [#9490](https://github.com/Creators-of-Create/Create/issues/9490) | Threshold Switch rechnet mit nicht 64er-stapelbaren Items falsch | ✅ Mixin (ungetestet) |
 | [#8081](https://github.com/Creators-of-Create/Create/issues/8081) | Sticky Mechanical Piston zieht Gearboxen nicht zurück | ✅ Mixin (ungetestet) |
 | [#8087](https://github.com/Creators-of-Create/Create/issues/8087) | Potato-Cannon-Projektile ignorieren die Schwerkraft | ✅ Mixin (ungetestet) |
+| [#7743](https://github.com/Creators-of-Create/Create/issues/7743) | Frogport auf einem Packager schickt Packages mit eigener Adresse los | ✅ Mixin (ungetestet) |
+| [#9174](https://github.com/Creators-of-Create/Create/issues/9174) | Schematic-Rotation dreht die Filter von Brass Tunnels nicht mit | ✅ Create-API, kein Mixin (ungetestet) |
+| [#10890](https://github.com/Creators-of-Create/Create/issues/10890) | Copycat befüllen zählt nicht als „Item benutzt“ (Auto-Refill-Mods) | ✅ Mixin (ungetestet) |
 | alle weiteren | siehe [TODO.md](TODO.md) | offen |
 
 ## Voraussetzungen
