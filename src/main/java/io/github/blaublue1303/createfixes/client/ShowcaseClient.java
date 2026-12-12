@@ -189,6 +189,19 @@ public final class ShowcaseClient {
 
     private static void reportSwitch(ServerLevel level) {
         if (level.getBlockEntity(switchPos) instanceof ThresholdSwitchBlockEntity be) {
+            for (Class<?> c = be.getClass(); c != null; c = c.getSuperclass()) {
+                for (java.lang.reflect.Field f : c.getDeclaredFields()) {
+                    String n = f.getName().toLowerCase();
+                    if (n.contains("stack") || n.contains("createfixes") || n.contains("level")) {
+                        try {
+                            f.setAccessible(true);
+                            CreateFixes.LOGGER.info("[showcase] field {}.{} = {}", c.getSimpleName(), f.getName(), f.get(be));
+                        } catch (ReflectiveOperationException | RuntimeException e) {
+                            CreateFixes.LOGGER.info("[showcase] field {}.{} (unreadable)", c.getSimpleName(), f.getName());
+                        }
+                    }
+                }
+            }
             be.updateCurrentLevel();
             be.sendData();
             CreateFixes.LOGGER.info("[showcase] switch: level {} of {}, inStacks {}, state {}", be.currentLevel, be.currentMaxLevel, be.inStacks,
