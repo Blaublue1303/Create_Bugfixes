@@ -92,6 +92,10 @@ public final class ShowcaseClient {
                         IntegratedServer server = mc.getSingleplayerServer();
                         server.execute(() -> configureSwitch(server.overworld()));
                     }
+                    if (ticks == 80) {
+                        IntegratedServer server = mc.getSingleplayerServer();
+                        server.execute(() -> reportSwitch(server.overworld()));
+                    }
                     if (ticks == 100) {
                         mc.options.hideGui = true;
                     }
@@ -149,13 +153,6 @@ public final class ShowcaseClient {
 
         BlockPos chest = o.offset(0, 0, -3);
         level.setBlock(chest, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH), 3);
-        if (level.getBlockEntity(chest) instanceof ChestBlockEntity box) {
-            for (int i = 0; i < 9; i++) {
-                box.setItem(i, new ItemStack(Items.DIAMOND_SWORD));
-                box.setItem(9 + i, new ItemStack(Items.ENDER_PEARL, 16));
-            }
-            box.setChanged();
-        }
         switchPos = chest.south();
         level.setBlock(switchPos, AllBlocks.THRESHOLD_SWITCH.getDefaultState()
                 .setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH)
@@ -170,12 +167,25 @@ public final class ShowcaseClient {
         player.teleportTo(level, o.getX() + 2.6, o.getY(), o.getZ() + 0.4, 145, 28);
     }
 
+    /** Switches to "Stacks" mode first, then fills the chest, so the switch re-counts the inventory in that mode. */
     private static void configureSwitch(ServerLevel level) {
         if (level.getBlockEntity(switchPos) instanceof ThresholdSwitchBlockEntity be) {
             be.inStacks = true;
-            be.updateCurrentLevel();
-            be.onWhenAbove = 16;
-            be.offWhenBelow = 8;
+            be.onWhenAbove = 16 * 64;
+            be.offWhenBelow = 8 * 64;
+            be.sendData();
+        }
+        if (level.getBlockEntity(switchPos.north()) instanceof ChestBlockEntity box) {
+            for (int i = 0; i < 9; i++) {
+                box.setItem(i, new ItemStack(Items.DIAMOND_SWORD));
+                box.setItem(9 + i, new ItemStack(Items.ENDER_PEARL, 16));
+            }
+            box.setChanged();
+        }
+    }
+
+    private static void reportSwitch(ServerLevel level) {
+        if (level.getBlockEntity(switchPos) instanceof ThresholdSwitchBlockEntity be) {
             be.updateCurrentLevel();
             be.sendData();
             CreateFixes.LOGGER.info("[showcase] switch: level {} of {} (stacks), state {}", be.currentLevel, be.currentMaxLevel,
