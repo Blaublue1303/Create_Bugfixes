@@ -10,6 +10,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+
 import com.simibubi.create.compat.thresholdSwitch.ThresholdSwitchCompat;
 import com.simibubi.create.content.redstone.thresholdSwitch.ThresholdSwitchBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
@@ -71,11 +74,23 @@ public abstract class ThresholdSwitchCapacityMixin {
 		createfixes$recounted = true;
 	}
 
-	@Inject(
+	/**
+	 * Wraps Create's {@code currentLevel = Mth.clamp(currentLevel, currentMinLevel, currentMaxLevel)}. The arguments
+	 * are already on the stack when the call happens, so the recounted values have to be passed in here; a plain
+	 * {@code @Inject} before the call would only change the maximum, not the level.
+	 */
+	@WrapOperation(
 		method = "updateCurrentLevel",
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(III)I", ordinal = 0)
 	)
-	private void createfixes$recountItems(CallbackInfo ci) {
+	private int createfixes$clampRecounted(int value, int min, int max, Operation<Integer> original) {
+		createfixes$recountItems();
+		// Untouched fields still hold Create's own values, so this is the original call in that case.
+		return original.call(currentLevel, min, currentMaxLevel);
+	}
+
+	@Unique
+	private void createfixes$recountItems() {
 		if (!createfixes$recounted)
 			return;
 		createfixes$recounted = false;

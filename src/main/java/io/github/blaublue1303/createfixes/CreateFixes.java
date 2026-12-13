@@ -24,6 +24,10 @@ public final class CreateFixes {
 
     public CreateFixes(IEventBus modEventBus) {
         modEventBus.addListener(CreateFixes::commonSetup);
+        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()
+                && Boolean.getBoolean("createfixes.showcase")) {
+            io.github.blaublue1303.createfixes.client.ShowcaseClient.register();
+        }
         LOGGER.info("Create Bugfixes geladen");
     }
 
