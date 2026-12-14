@@ -15,6 +15,7 @@
   ],
   "server": [],
   "injectors": {
-    "defaultRequire": 1
-  }
+    "defaultRequire": 0
+  },
+  "plugin": "io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin"
 }

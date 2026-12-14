@@ -7,6 +7,9 @@ issueTrackerURL="https://github.com/Blaublue1303/Create_Bugfixes/issues"
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
+logoFile="logo.png"
+displayURL="https://www.curseforge.com/projects/1869632"
+credits="Made with AI assistance (Claude by Anthropic) / Mit KI-Unterstuetzung erstellt"
 authors="${mod_authors}"
 description='''${mod_description}'''
 

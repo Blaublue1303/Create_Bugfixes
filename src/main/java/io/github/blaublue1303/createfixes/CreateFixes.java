@@ -1,6 +1,7 @@
 package io.github.blaublue1303.createfixes;
 
 import com.mojang.logging.LogUtils;
+import io.github.blaublue1303.createfixes.config.FixConfig;
 import io.github.blaublue1303.createfixes.fix.Issue9174BrassTunnelRotation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -32,6 +33,15 @@ public final class CreateFixes {
     }
 
     private static void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(Issue9174BrassTunnelRotation::register);
+        if (FixConfig.isEnabled("brass_tunnel_rotation")) {
+            event.enqueueWork(() -> {
+                try {
+                    Issue9174BrassTunnelRotation.register();
+                } catch (LinkageError | RuntimeException e) {
+                    // Older or newer Create without this API: only this fix is skipped.
+                    LOGGER.warn("Create Bugfixes: Brass Tunnel rotation fix (#9174) is not available for this Create version", e);
+                }
+            });
+        }
     }
 }
