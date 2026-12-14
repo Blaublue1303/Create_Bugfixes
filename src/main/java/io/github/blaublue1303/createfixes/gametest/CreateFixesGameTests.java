@@ -65,6 +65,7 @@ public final class CreateFixesGameTests {
 			}
 		}
 		// Since injections are optional, a fix that no longer fits Create only shows up here.
+		io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin.verifyAll(CreateFixes.MIXIN_TARGETS);
 		if (!io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin.INACTIVE.isEmpty()) {
 			helper.fail("Inactive fixes: " + io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin.INACTIVE);
 			return;

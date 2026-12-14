@@ -23,6 +23,14 @@ public final class CreateFixes {
     public static final String MOD_ID = "createfixes";
     public static final Logger LOGGER = LogUtils.getLogger();
 
+    /** Create classes changed by the fix mixins (server and client). */
+    public static final java.util.List<String> MIXIN_TARGETS = java.util.List.of(
+            "com.simibubi.create.content.redstone.thresholdSwitch.ThresholdSwitchBlockEntity",
+            "com.simibubi.create.content.equipment.potatoCannon.PotatoProjectileEntity",
+            "com.simibubi.create.content.contraptions.piston.PistonContraption",
+            "com.simibubi.create.content.decoration.copycat.CopycatBlock",
+            "com.simibubi.create.content.logistics.packagePort.frogport.FrogportBlockEntity");
+
     public CreateFixes(IEventBus modEventBus) {
         modEventBus.addListener(CreateFixes::commonSetup);
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()
@@ -33,6 +41,7 @@ public final class CreateFixes {
     }
 
     private static void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin.verifyAll(MIXIN_TARGETS));
         if (FixConfig.isEnabled("brass_tunnel_rotation")) {
             event.enqueueWork(() -> {
                 try {

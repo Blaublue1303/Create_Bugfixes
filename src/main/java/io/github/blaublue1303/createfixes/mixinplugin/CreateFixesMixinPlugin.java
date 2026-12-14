@@ -72,6 +72,11 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 	@Override
 	public void preApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {}
 
+	/** One applied mixin, kept until {@link #verifyAll()} has looked at the finished class. */
+	private record Applied(String mixin, String target, ClassNode node, Set<String> handlers) {}
+
+	private static final List<Applied> APPLIED = new java.util.ArrayList<>();
+
 	@Override
 	public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
 		try {
@@ -79,28 +84,49 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 			for (MethodNode m : mixinInfo.getClassNode(0).methods)
 				if (m.name.startsWith(PREFIX) && isInjector(m))
 					handlers.add(m.name);
-			if (handlers.isEmpty())
-				return;
-
-			// Merged handler methods keep their name at the end (e.g. "handler$zza000$createfixes$foo").
-			Set<String> called = new HashSet<>();
-			for (MethodNode m : targetClass.methods) {
-				for (AbstractInsnNode insn = m.instructions.getFirst(); insn != null; insn = insn.getNext()) {
-					if (insn instanceof MethodInsnNode call && call.owner.equals(targetClass.name)) {
-						for (String h : handlers)
-							if (call.name.endsWith(h))
-								called.add(h);
-					}
+			if (!handlers.isEmpty()) {
+				synchronized (APPLIED) {
+					APPLIED.add(new Applied(simpleName(mixinClassName), targetClassName, targetClass, handlers));
 				}
 			}
-			handlers.removeAll(called);
-			if (!handlers.isEmpty()) {
-				INACTIVE.add(simpleName(mixinClassName));
-				LOGGER.warn("Create Bugfixes: {} did not find its place in {} ({}). This Create version changed that code, "
-					+ "the fix is inactive. The game keeps running normally.", simpleName(mixinClassName), targetClassName, handlers);
-			}
 		} catch (RuntimeException e) {
-			LOGGER.debug("Could not verify {}", mixinClassName, e);
+			LOGGER.debug("Could not inspect {}", mixinClassName, e);
+		}
+	}
+
+	/**
+	 * Checks that every injector found its place in Create's code. MixinExtras injectors (WrapOperation) are
+	 * applied after {@link #postApply}, so this runs later, when the target classes are fully transformed.
+	 * Target classes that are not loaded yet are loaded (not initialised) first.
+	 */
+	public static void verifyAll(Iterable<String> targetsToLoad) {
+		for (String target : targetsToLoad) {
+			try {
+				Class.forName(target, false, CreateFixesMixinPlugin.class.getClassLoader());
+			} catch (Throwable t) {
+				LOGGER.debug("Could not load {}", target, t);
+			}
+		}
+		List<Applied> applied;
+		synchronized (APPLIED) {
+			applied = List.copyOf(APPLIED);
+			APPLIED.clear();
+		}
+		for (Applied a : applied) {
+			Set<String> missing = new HashSet<>(a.handlers());
+			for (MethodNode m : a.node().methods) {
+				for (AbstractInsnNode insn = m.instructions.getFirst(); insn != null; insn = insn.getNext()) {
+					if (insn instanceof MethodInsnNode call && call.owner.equals(a.node().name))
+						missing.removeIf(call.name::endsWith);
+				}
+			}
+			if (!missing.isEmpty()) {
+				INACTIVE.add(a.mixin());
+				LOGGER.warn("Create Bugfixes: {} did not find its place in {} ({}). This Create version changed that code, "
+					+ "the fix is inactive. The game keeps running normally.", a.mixin(), a.target(), missing);
+			} else {
+				LOGGER.info("Create Bugfixes: {} active", a.mixin());
+			}
 		}
 	}
 

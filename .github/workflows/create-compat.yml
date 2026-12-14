@@ -36,4 +36,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Game tests with Create ${{ matrix.create.number }}
         timeout-minutes: 20
-        run: ./gradlew runGameTestServer -Pcreate_modrinth_version=${{ matrix.create.id }}
+        run: |
+          ./gradlew runGameTestServer -Pcreate_modrinth_version=${{ matrix.create.id }} '-Pcreate_version_range=[6.0.0,6.1)' 2>&1 | tee test.log
+          grep -E "required tests (passed|failed)|Inactive fixes|did not find its place" test.log || true
+          grep -qE "All [0-9]+ required tests passed" test.log
