@@ -76,7 +76,15 @@ neoForge {
 dependencies {
     // Create bringt Ponder, Flywheel und Registrate per jarJar mit.
     // Fuer die Laufzeit reicht also das Create-Jar, zum Kompilieren brauchen wir die APIs.
-    implementation "maven.modrinth:create:${create_modrinth_version}"
+    // Compiled against create_modrinth_version (6.0.10). The compatibility workflow sets
+    // create_runtime_modrinth_version to run the same mod against older Create releases.
+    def createRuntime = project.findProperty('create_runtime_modrinth_version')
+    if (createRuntime) {
+        compileOnly "maven.modrinth:create:${create_modrinth_version}"
+        runtimeOnly "maven.modrinth:create:${createRuntime}"
+    } else {
+        implementation "maven.modrinth:create:${create_modrinth_version}"
+    }
 
     compileOnly "net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}"
     compileOnly "dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}"

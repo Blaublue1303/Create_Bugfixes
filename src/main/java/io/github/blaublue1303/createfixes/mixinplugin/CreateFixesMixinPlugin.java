@@ -52,8 +52,17 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 		return null;
 	}
 
+	/** Mixin -> Create class it needs (only there in newer Create versions; older ones do not have the bug). */
+	private static final Map<String, String> NEEDS_CLASS = Map.of(
+		"Issue8082RepackagerDupeMixin", "com/simibubi/create/content/logistics/stockTicker/PackageOrderWithCrafts.class");
+
 	@Override
 	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+		String needed = NEEDS_CLASS.get(simpleName(mixinClassName));
+		if (needed != null && CreateFixesMixinPlugin.class.getClassLoader().getResource(needed) == null) {
+			LOGGER.info("Create Bugfixes: {} not needed with this Create version (feature not present)", simpleName(mixinClassName));
+			return false;
+		}
 		String fix = FIX_OF_MIXIN.get(simpleName(mixinClassName));
 		if (fix != null && !FixConfig.isEnabled(fix)) {
 			LOGGER.info("Create Bugfixes: fix '{}' is switched off in the config, {} not applied", fix, simpleName(mixinClassName));
