@@ -1,0 +1,42 @@
+name: Create versions
+
+# Runs all game tests against every Create 6.0.x release for NeoForge 1.21.1, so the allowed Create range in
+# neoforge.mods.toml is backed by tests. A version whose job is red either does not compile or has inactive fixes.
+on:
+  workflow_dispatch:
+  pull_request:
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - id: list
+        run: |
+          curl -sf -A "create-bugfixes-ci" 'https://api.modrinth.com/v2/project/create/version?loaders=%5B%22neoforge%22%5D&game_versions=%5B%221.21.1%22%5D' \
+            | jq -c '[.[] | select(.version_number | test("6\\.0\\.")) | {number: .version_number, id: .id}]' > versions.json
+          cat versions.json
+          echo "matrix=$(cat versions.json)" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: versions
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        create: ${{ fromJson(needs.versions.outputs.matrix) }}
+    name: Create ${{ matrix.create.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Game tests with Create ${{ matrix.create.number }}
+        timeout-minutes: 20
+        run: |
+          ./gradlew runGameTestServer -Pcreate_runtime_modrinth_version=${{ matrix.create.id }} '-Pcreate_version_range=[6.0.0,6.1)' 2>&1 | tee test.log
+          grep -E "required tests (passed|failed)|Inactive fixes|did not find its place" test.log || true
+          grep -qE "All [0-9]+ required tests passed" test.log

@@ -22,7 +22,7 @@ Aufwand: S = Tag/Datapack oder ein kleiner Mixin, M = ein bis zwei Mixins mit et
 - [ ] 🟥 **#10730 Speicherleck durch Funnels (Cobblestone-Farm)** · M
   Nachfolger von #7023. Ansatz: Heap-Dump mit einer Funnel-Farm aufnehmen, die wachsende Collection finden und dort aufräumen.
   https://github.com/Creators-of-Create/Create/issues/10730
-- [ ] 🟥 **#8082 Item-Dupe mit Factory Gauge und Repackager** · M
+- [x] 🟥 **#8082 Item-Dupe mit Factory Gauge und Repackager** · M (0.2.0, auch #8600 und #10482: Craft nur mit allen Zutaten, keine Pakete mit Anzahl 0)
   https://github.com/Creators-of-Create/Create/issues/8082
 - [ ] 🟥 **#10117 Erstes Umsetzen eines Zuges mit dem Schraubenschlüssel löscht ein Item aus dem Inventar** · L (bestätigt)
   Im Code von `TrainRelocator`/`TrainRelocationPacket` keine direkte Ursache gefunden. Braucht Debugging im Spiel (Inventar vor/nach dem Umsetzen loggen).

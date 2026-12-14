@@ -2,10 +2,23 @@
 
 > **AI disclosure:** This mod was made with the help of AI (Claude by Anthropic). Research, code, mixins and texts were largely written by the AI and are reviewed and published by Blaublue1303.
 
-## Unreleased
-- English mod description in the mod list.
-- Accepts any NeoForge 21.1 version that Create accepts.
-- Releases are uploaded to CurseForge automatically as "Release" (project 1869632) once the `CURSEFORGE_TOKEN` secret is set.
+## 0.2.0
+Made with the help of AI (Claude by Anthropic).
+
+**New fix**
+- Re-Packager no longer duplicates or deletes items when it repacks an order with recipes, e.g. a Factory Gauge whose ingredients come from several Stock Links (Create #8082, #8600, #10482). A craft only starts when all its ingredients are there, and a recipe that cannot be crafted at all no longer produces a package out of nothing. Compatible with Big Create Auto Crafter.
+
+**Compatibility**
+- Works with every Create 6.0.x version from 6.0.0 to 6.0.10 (before: only 6.0.10). Each version is tested automatically.
+- Accepts any NeoForge 21.1 version that Create accepts (before: 21.1.219 or newer).
+- If a future Create update changes code that a fix needs, the game still starts: that fix switches itself off and the log names it (before: the game refused to start).
+
+**Config**
+- New file `config/createfixes.properties`: every fix can be switched off on its own (`threshold_switch=false` and so on). Restart needed.
+
+**Other**
+- Logo, link to the CurseForge page and English description in the mod list.
+- Releases are uploaded to CurseForge automatically as "Release".
 
 ## 0.1.0
 - Made with the help of AI (Claude by Anthropic)

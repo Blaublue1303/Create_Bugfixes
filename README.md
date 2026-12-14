@@ -2,7 +2,7 @@
 
 > **Hinweis zu KI:** Dieses Projekt wurde mit KI-Unterstützung (Claude von Anthropic) erstellt. Recherche, Code, Mixins und Texte stammen zu großen Teilen von der KI und werden von Blaublue1303 geprüft und veröffentlicht.
 
-Ein NeoForge-Addon für **Create 6.0.10** auf **Minecraft 1.21.1**, das bekannte, noch offene Create-Bugs
+Ein NeoForge-Addon für **Create 6.0.0 bis 6.0.10** auf **Minecraft 1.21.1**, das bekannte, noch offene Create-Bugs
 behebt, ohne Create selbst zu verändern. Die Fixes sind Mixins in Create-Klassen, Registrierungen über
 Creates eigene API (`fix/`) oder Daten-Tags.
 
@@ -20,6 +20,7 @@ Was geplant ist und was schon erledigt ist, steht in **[TODO.md](TODO.md)**.
 | [#7743](https://github.com/Creators-of-Create/Create/issues/7743) | Frogport auf einem Packager schickt Packages mit eigener Adresse los | ✅ Mixin (ungetestet) |
 | [#9174](https://github.com/Creators-of-Create/Create/issues/9174) | Schematic-Rotation dreht die Filter von Brass Tunnels nicht mit | ✅ Create-API, kein Mixin (Game-Test grün) |
 | [#10890](https://github.com/Creators-of-Create/Create/issues/10890) | Copycat befüllen zählt nicht als „Item benutzt“ (Auto-Refill-Mods) | ✅ Mixin (Game-Test grün) |
+| [#8082](https://github.com/Creators-of-Create/Create/issues/8082), [#8600](https://github.com/Creators-of-Create/Create/issues/8600), [#10482](https://github.com/Creators-of-Create/Create/issues/10482) | Re-Packager verdoppelt oder löscht Items bei Bestellungen mit Rezepten | ✅ Mixin (Game-Test grün) |
 | alle weiteren | siehe [TODO.md](TODO.md) | offen |
 
 ## Screenshots
@@ -33,10 +34,19 @@ Automatisch aufgenommen vom Showcase-Lauf (`.github/workflows/showcase.yml`, `Sh
 
 - Minecraft 1.21.1
 - NeoForge 21.1.219 oder neuer
-- Create 6.0.10 (6.0.x)
+- Create 6.0.0 bis 6.0.10 (jede 6.0.x-Version wird im CI getestet, Workflow `create-compat.yml`)
 
 Die Mod muss auf Server **und** Client installiert sein, sobald sie Client-Fixes enthält.
 Reine Server-Fixes funktionieren auch nur auf dem Server.
+
+## Fixes abschalten
+
+Beim ersten Start legt die Mod `config/createfixes.properties` an. Jeder Fix hat dort eine Zeile, zum Beispiel
+`threshold_switch=true`. Mit `false` bleibt der Fix aus (Neustart nötig), etwa wenn jemand das alte Verhalten
+des Threshold Switch will.
+
+Passt ein Fix nach einem Create-Update nicht mehr, startet das Spiel trotzdem: Der Fix schaltet sich ab und
+eine Warnung im Log nennt ihn.
 
 ## Bauen
 

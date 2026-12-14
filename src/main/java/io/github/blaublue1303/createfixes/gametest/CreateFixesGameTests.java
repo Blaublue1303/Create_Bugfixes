@@ -64,6 +64,12 @@ public final class CreateFixesGameTests {
 				return;
 			}
 		}
+		// Since injections are optional, a fix that no longer fits Create only shows up here.
+		io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin.verifyAll(CreateFixes.MIXIN_TARGETS);
+		if (!io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin.INACTIVE.isEmpty()) {
+			helper.fail("Inactive fixes: " + io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin.INACTIVE);
+			return;
+		}
 		helper.succeed();
 	}
 
@@ -149,5 +155,19 @@ public final class CreateFixesGameTests {
 			helper.assertTrue(filtering.getFilter(Direction.EAST).isEmpty(), "Old east filter is still there");
 			helper.succeed();
 		});
+	}
+
+	/**
+	 * Create #8082 / #8600 / #10482: repacking an order with two recipes, of which only the first can be crafted.
+	 * Every item that goes into the Re-Packager must come out again, no more and no less.
+	 */
+	@GameTest(template = EMPTY)
+	public static void repackagerKeepsItemCount(GameTestHelper helper) {
+		if (CreateFixesGameTests.class.getClassLoader()
+			.getResource("com/simibubi/create/content/logistics/stockTicker/PackageOrderWithCrafts.class") == null) {
+			helper.succeed(); // Create before 6.0.3 cannot order recipes at all, so the bug does not exist there
+			return;
+		}
+		RepackagerCheck.run(helper); // separate class: only loaded where Create has recipe orders
 	}
 }

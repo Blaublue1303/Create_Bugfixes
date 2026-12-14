@@ -1,6 +1,7 @@
 package io.github.blaublue1303.createfixes;
 
 import com.mojang.logging.LogUtils;
+import io.github.blaublue1303.createfixes.config.FixConfig;
 import io.github.blaublue1303.createfixes.fix.Issue9174BrassTunnelRotation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -22,6 +23,15 @@ public final class CreateFixes {
     public static final String MOD_ID = "createfixes";
     public static final Logger LOGGER = LogUtils.getLogger();
 
+    /** Create classes changed by the fix mixins (server and client). */
+    public static final java.util.List<String> MIXIN_TARGETS = java.util.List.of(
+            "com.simibubi.create.content.redstone.thresholdSwitch.ThresholdSwitchBlockEntity",
+            "com.simibubi.create.content.equipment.potatoCannon.PotatoProjectileEntity",
+            "com.simibubi.create.content.contraptions.piston.PistonContraption",
+            "com.simibubi.create.content.decoration.copycat.CopycatBlock",
+            "com.simibubi.create.content.logistics.packagePort.frogport.FrogportBlockEntity",
+            "com.simibubi.create.content.logistics.packager.repackager.PackageRepackageHelper");
+
     public CreateFixes(IEventBus modEventBus) {
         modEventBus.addListener(CreateFixes::commonSetup);
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()
@@ -32,6 +42,16 @@ public final class CreateFixes {
     }
 
     private static void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(Issue9174BrassTunnelRotation::register);
+        event.enqueueWork(() -> io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin.verifyAll(MIXIN_TARGETS));
+        if (FixConfig.isEnabled("brass_tunnel_rotation")) {
+            event.enqueueWork(() -> {
+                try {
+                    Issue9174BrassTunnelRotation.register();
+                } catch (LinkageError | RuntimeException e) {
+                    // Older or newer Create without this API: only this fix is skipped.
+                    LOGGER.warn("Create Bugfixes: Brass Tunnel rotation fix (#9174) is not available for this Create version", e);
+                }
+            });
+        }
     }
 }
