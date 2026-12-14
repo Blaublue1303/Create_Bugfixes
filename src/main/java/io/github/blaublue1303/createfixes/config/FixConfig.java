@@ -36,6 +36,7 @@ public final class FixConfig {
 		FIXES.put("frogport_own_address", "A Frogport on a Packager keeps packages addressed to itself (#7743) / Frogport auf Packager verschickt keine Pakete an sich selbst");
 		FIXES.put("brass_tunnel_rotation", "Rotating schematics or contraptions also rotates Brass Tunnel filters (#9174) / Brass-Tunnel-Filter drehen sich mit");
 		FIXES.put("copycat_item_used", "Filling a Copycat counts as using the item (#10890) / Copycat befuellen zaehlt als Item-Benutzung");
+		FIXES.put("repackager_dupe", "Re-Packager no longer duplicates or deletes items when repacking orders with recipes (#8082, #8600, #10482) / Re-Packager verdoppelt oder loescht beim Umpacken von Rezept-Bestellungen keine Items mehr");
 	}
 
 	private static Properties values;

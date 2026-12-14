@@ -29,7 +29,8 @@ public final class CreateFixes {
             "com.simibubi.create.content.equipment.potatoCannon.PotatoProjectileEntity",
             "com.simibubi.create.content.contraptions.piston.PistonContraption",
             "com.simibubi.create.content.decoration.copycat.CopycatBlock",
-            "com.simibubi.create.content.logistics.packagePort.frogport.FrogportBlockEntity");
+            "com.simibubi.create.content.logistics.packagePort.frogport.FrogportBlockEntity",
+            "com.simibubi.create.content.logistics.packager.repackager.PackageRepackageHelper");
 
     public CreateFixes(IEventBus modEventBus) {
         modEventBus.addListener(CreateFixes::commonSetup);

@@ -8,7 +8,8 @@
     "PotatoProjectileGravityMixin",
     "StickyPistonGearboxMixin",
     "Issue10890CopycatItemUsedMixin",
-    "Issue7743FrogportOwnAddressMixin"
+    "Issue7743FrogportOwnAddressMixin",
+    "Issue8082RepackagerDupeMixin"
   ],
   "client": [
     "client.ThresholdSwitchScreenMixin"

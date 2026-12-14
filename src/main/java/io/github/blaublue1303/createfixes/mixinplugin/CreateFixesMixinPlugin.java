@@ -38,7 +38,8 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 		"StickyPistonGearboxMixin", "sticky_piston_gearbox",
 		"PotatoProjectileGravityMixin", "potato_cannon_gravity",
 		"Issue7743FrogportOwnAddressMixin", "frogport_own_address",
-		"Issue10890CopycatItemUsedMixin", "copycat_item_used");
+		"Issue10890CopycatItemUsedMixin", "copycat_item_used",
+		"Issue8082RepackagerDupeMixin", "repackager_dupe");
 
 	/** Mixins whose injections did not all find their target (for the log and the game tests). */
 	public static final Set<String> INACTIVE = new HashSet<>();
