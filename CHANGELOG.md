@@ -2,6 +2,11 @@
 
 > **AI disclosure:** This mod was made with the help of AI (Claude by Anthropic). Research, code, mixins and texts were largely written by the AI and are reviewed and published by Blaublue1303.
 
+## Unreleased
+- English mod description in the mod list.
+- Accepts any NeoForge 21.1 version that Create accepts.
+- Releases are uploaded to CurseForge automatically as "Release" (project 1869632) once the `CURSEFORGE_TOKEN` secret is set.
+
 ## 0.1.0
 - Made with the help of AI (Claude by Anthropic)
 - Threshold Switch: fixes Create #7583, #7688, #9489, #9490
