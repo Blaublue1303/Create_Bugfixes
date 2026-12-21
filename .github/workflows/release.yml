@@ -11,8 +11,6 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    env:
-      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - name: Neue Version?
@@ -52,19 +50,3 @@ jobs:
           game-versions: 1.21.1
           java: 21
 
-      # Projekt "Create Bugfixes" auf CurseForge: 1869632 (per Variable CURSEFORGE_PROJECT_ID ueberschreibbar).
-      # Laeuft nur, wenn das Repository-Secret CURSEFORGE_TOKEN gesetzt ist.
-      - name: CurseForge
-        if: ${{ steps.v.outputs.new == 'true' && env.CURSEFORGE_TOKEN != '' }}
-        uses: Kir-Antipov/mc-publish@v3.3
-        with:
-          curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID || '1869632' }}
-          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
-          files: build/libs/!(*-@(dev|sources|javadoc)).jar
-          name: Create Bugfixes ${{ steps.v.outputs.tag }} (AI-assisted)
-          version-type: release
-          changelog-file: CHANGELOG.md
-          loaders: neoforge
-          game-versions: 1.21.1
-          java: 21
-          dependencies: create(required)
