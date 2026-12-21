@@ -2,7 +2,7 @@ name: Release
 
 on:
   push:
-    tags: ['v*']
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -15,19 +15,38 @@ jobs:
       CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+      - name: Neue Version?
+        id: v
+        run: |
+          version=$(grep -E '^mod_version=' gradle.properties | cut -d= -f2 | tr -d '\r ')
+          tag="v$version"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
+            echo "Tag $tag existiert schon, nichts zu tun."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v4
+        if: steps.v.outputs.new == 'true'
         with:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
+        if: steps.v.outputs.new == 'true'
       - run: ./gradlew build
+        if: steps.v.outputs.new == 'true'
 
       - name: GitHub-Release
+        if: steps.v.outputs.new == 'true'
         uses: Kir-Antipov/mc-publish@v3.3
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-tag: ${{ steps.v.outputs.tag }}
+          github-commitish: ${{ github.sha }}
           files: build/libs/!(*-@(dev|sources|javadoc)).jar
-          name: Create Bugfixes ${{ github.ref_name }} (AI-assisted)
+          name: Create Bugfixes ${{ steps.v.outputs.tag }} (AI-assisted)
           changelog-file: CHANGELOG.md
           loaders: neoforge
           game-versions: 1.21.1
@@ -36,13 +55,13 @@ jobs:
       # Projekt "Create Bugfixes" auf CurseForge: 1869632 (per Variable CURSEFORGE_PROJECT_ID ueberschreibbar).
       # Laeuft nur, wenn das Repository-Secret CURSEFORGE_TOKEN gesetzt ist.
       - name: CurseForge
-        if: ${{ env.CURSEFORGE_TOKEN != '' }}
+        if: ${{ steps.v.outputs.new == 'true' && env.CURSEFORGE_TOKEN != '' }}
         uses: Kir-Antipov/mc-publish@v3.3
         with:
           curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID || '1869632' }}
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           files: build/libs/!(*-@(dev|sources|javadoc)).jar
-          name: Create Bugfixes ${{ github.ref_name }} (AI-assisted)
+          name: Create Bugfixes ${{ steps.v.outputs.tag }} (AI-assisted)
           version-type: release
           changelog-file: CHANGELOG.md
           loaders: neoforge
