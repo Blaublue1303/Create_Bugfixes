@@ -1,6 +1,8 @@
 package io.github.blaublue1303.createfixes.gametest;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 import com.mojang.authlib.GameProfile;
@@ -14,6 +16,8 @@ import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringB
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.SidedFilteringBehaviour;
 
 import io.github.blaublue1303.createfixes.CreateFixes;
+import io.github.blaublue1303.createfixes.config.FixConfig;
+import io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -68,6 +72,23 @@ public final class CreateFixesGameTests {
 		io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin.verifyAll(CreateFixes.MIXIN_TARGETS);
 		if (!io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin.INACTIVE.isEmpty()) {
 			helper.fail("Inactive fixes: " + io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin.INACTIVE);
+			return;
+		}
+		helper.succeed();
+	}
+
+	/**
+	 * Every switch in config/createfixes.properties belongs to a fix that exists, and every fix mixin or API fix
+	 * has a switch. A typo in a key would otherwise silently leave a fix on or off.
+	 */
+	@GameTest(template = EMPTY)
+	public static void configKeysMatchFixes(GameTestHelper helper) {
+		Set<String> configured = new HashSet<>();
+		FixConfig.keys().forEach(configured::add);
+		Set<String> implemented = new HashSet<>(CreateFixesMixinPlugin.mappedKeys());
+		implemented.addAll(FixConfig.API_KEYS);
+		if (!configured.equals(implemented)) {
+			helper.fail("Config keys " + configured + " do not match the implemented fixes " + implemented);
 			return;
 		}
 		helper.succeed();

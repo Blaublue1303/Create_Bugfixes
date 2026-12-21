@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.AnnotationNode;
@@ -42,7 +43,30 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 		"Issue8082RepackagerDupeMixin", "repackager_dupe");
 
 	/** Mixins whose injections did not all find their target (for the log and the game tests). */
-	public static final Set<String> INACTIVE = new HashSet<>();
+	public static final Set<String> INACTIVE = ConcurrentHashMap.newKeySet();
+
+	/** Mixins left out because the Create code they need is not in this Create version. */
+	public static final Set<String> NOT_IN_CREATE = ConcurrentHashMap.newKeySet();
+
+	/** Mixins whose injections were all found in the finished Create class. */
+	public static final Set<String> VERIFIED = ConcurrentHashMap.newKeySet();
+
+	/** Mixins that Mixin applied to a Create class, whether or not the injector check could run. */
+	public static final Set<String> APPLIED_ANY = ConcurrentHashMap.newKeySet();
+
+	/** Config keys that at least one fix mixin implements. */
+	public static Set<String> mappedKeys() {
+		return Set.copyOf(FIX_OF_MIXIN.values());
+	}
+
+	/** Simple names of the mixins that implement a config key, sorted. */
+	public static List<String> mixinsOf(String key) {
+		return FIX_OF_MIXIN.entrySet().stream()
+			.filter(e -> e.getValue().equals(key))
+			.map(Map.Entry::getKey)
+			.sorted()
+			.toList();
+	}
 
 	@Override
 	public void onLoad(String mixinPackage) {}
@@ -60,12 +84,13 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
 		String needed = NEEDS_CLASS.get(simpleName(mixinClassName));
 		if (needed != null && CreateFixesMixinPlugin.class.getClassLoader().getResource(needed) == null) {
+			NOT_IN_CREATE.add(simpleName(mixinClassName));
 			LOGGER.info("Create Bugfixes: {} not needed with this Create version (feature not present)", simpleName(mixinClassName));
 			return false;
 		}
 		String fix = FIX_OF_MIXIN.get(simpleName(mixinClassName));
 		if (fix != null && !FixConfig.isEnabled(fix)) {
-			LOGGER.info("Create Bugfixes: fix '{}' is switched off in the config, {} not applied", fix, simpleName(mixinClassName));
+			LOGGER.debug("Create Bugfixes: fix '{}' is switched off in the config, {} not applied", fix, simpleName(mixinClassName));
 			return false;
 		}
 		return true;
@@ -89,6 +114,7 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 
 	@Override
 	public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+		APPLIED_ANY.add(simpleName(mixinClassName));
 		try {
 			Set<String> handlers = new HashSet<>();
 			for (MethodNode m : mixinInfo.getClassNode(0).methods)
@@ -100,7 +126,7 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 				}
 			}
 		} catch (RuntimeException e) {
-			LOGGER.debug("Could not inspect {}", mixinClassName, e);
+			LOGGER.warn("Create Bugfixes: could not check {} against {}", mixinClassName, targetClassName, e);
 		}
 	}
 
@@ -135,7 +161,8 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 				LOGGER.warn("Create Bugfixes: {} did not find its place in {} ({}). This Create version changed that code, "
 					+ "the fix is inactive. The game keeps running normally.", a.mixin(), a.target(), missing);
 			} else {
-				LOGGER.info("Create Bugfixes: {} active", a.mixin());
+				VERIFIED.add(a.mixin());
+				LOGGER.debug("Create Bugfixes: {} active", a.mixin());
 			}
 		}
 	}
