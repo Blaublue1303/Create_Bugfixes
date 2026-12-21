@@ -2,6 +2,7 @@ package io.github.blaublue1303.createfixes;
 
 import com.mojang.logging.LogUtils;
 import io.github.blaublue1303.createfixes.config.FixConfig;
+import io.github.blaublue1303.createfixes.config.FixSummary;
 import io.github.blaublue1303.createfixes.fix.Issue9174BrassTunnelRotation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -42,16 +43,20 @@ public final class CreateFixes {
     }
 
     private static void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin.verifyAll(MIXIN_TARGETS));
-        if (FixConfig.isEnabled("brass_tunnel_rotation")) {
-            event.enqueueWork(() -> {
+        event.enqueueWork(() -> {
+            io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin.verifyAll(MIXIN_TARGETS);
+            if (FixConfig.isEnabled("brass_tunnel_rotation")) {
                 try {
                     Issue9174BrassTunnelRotation.register();
+                    FixSummary.apiResult("brass_tunnel_rotation", true);
                 } catch (LinkageError | RuntimeException e) {
                     // Older or newer Create without this API: only this fix is skipped.
+                    FixSummary.apiResult("brass_tunnel_rotation", false);
                     LOGGER.warn("Create Bugfixes: Brass Tunnel rotation fix (#9174) is not available for this Create version", e);
                 }
-            });
-        }
+            }
+            // After all checks, so the summary shows the final state of every fix.
+            FixSummary.log(LOGGER);
+        });
     }
 }

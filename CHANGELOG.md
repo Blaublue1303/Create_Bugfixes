@@ -2,6 +2,21 @@
 
 > **AI disclosure:** This mod was made with the help of AI (Claude by Anthropic). Research, code, mixins and texts were largely written by the AI and are reviewed and published by Blaublue1303.
 
+## 0.3.0
+Made with the help of AI (Claude by Anthropic).
+
+**Log**
+- At server start one summary block lists every fix: active, switched off in the config, or disabled because the Create code it needs is missing or changed. The game keeps running either way. Lines with a disabled fix are logged as a warning.
+
+**Config**
+- `config/createfixes.properties` is rewritten at every start with an English and a German comment for each switch and its Create issue number. Your true/false values are kept. A value that is neither true nor false is logged and treated as true.
+
+**Tests**
+- New game test: every config key belongs to a fix that exists, and every fix has a config key.
+
+**Docs**
+- README table with the Create issues and the config key of every fix; a new section on the start-up summary.
+
 ## 0.2.0
 Made with the help of AI (Claude by Anthropic).
 
