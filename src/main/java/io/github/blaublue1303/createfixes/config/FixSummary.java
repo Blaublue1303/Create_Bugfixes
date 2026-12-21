@@ -59,10 +59,11 @@ public final class FixSummary {
 				disabled.add(line + ": Create code changed, not applied (" + String.join(", ", changed) + ")");
 				continue;
 			}
-			if (mixins.stream().anyMatch(CreateFixesMixinPlugin.VERIFIED::contains)) {
-				active.add(line);
+			if (mixins.stream().anyMatch(CreateFixesMixinPlugin.APPLIED_ANY::contains)) {
+				boolean checked = mixins.stream().anyMatch(CreateFixesMixinPlugin.VERIFIED::contains);
+				active.add(checked ? line : line + ": applied, but the injector check did not run (see log)");
 			} else {
-				unverified.add(line + ": only the client part, nothing to check on a server");
+				unverified.add(line + ": not applied on this side (client part only)");
 			}
 		}
 

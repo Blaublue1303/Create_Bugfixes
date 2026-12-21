@@ -51,6 +51,9 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 	/** Mixins whose injections were all found in the finished Create class. */
 	public static final Set<String> VERIFIED = ConcurrentHashMap.newKeySet();
 
+	/** Mixins that Mixin applied to a Create class, whether or not the injector check could run. */
+	public static final Set<String> APPLIED_ANY = ConcurrentHashMap.newKeySet();
+
 	/** Config keys that at least one fix mixin implements. */
 	public static Set<String> mappedKeys() {
 		return Set.copyOf(FIX_OF_MIXIN.values());
@@ -111,6 +114,7 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 
 	@Override
 	public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+		APPLIED_ANY.add(simpleName(mixinClassName));
 		try {
 			Set<String> handlers = new HashSet<>();
 			for (MethodNode m : mixinInfo.getClassNode(0).methods)
@@ -122,7 +126,7 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 				}
 			}
 		} catch (RuntimeException e) {
-			LOGGER.debug("Could not inspect {}", mixinClassName, e);
+			LOGGER.warn("Create Bugfixes: could not check {} against {}", mixinClassName, targetClassName, e);
 		}
 	}
 
