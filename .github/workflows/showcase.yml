@@ -5,6 +5,9 @@ on:
   push:
     paths:
       - 'src/main/java/io/github/blaublue1303/createfixes/client/**'
+      - 'src/main/java/io/github/blaublue1303/createfixes/mixin/client/**'
+      - 'src/main/java/io/github/blaublue1303/createfixes/mixinplugin/**'
+      - 'src/main/java/io/github/blaublue1303/createfixes/CreateFixes.java'
       - '.github/workflows/showcase.yml'
       - 'scripts/caption_screenshots.py'
 
@@ -23,7 +26,11 @@ jobs:
         timeout-minutes: 20
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
-        run: xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientShowcase
+        run: |
+          set -o pipefail
+          xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientShowcase 2>&1 | tee client.log
+      - name: No client fix may be inactive
+        run: grep "Create Bugfixes status" client.log | tee /dev/stderr | grep -q " 0 disabled "
       - run: python3 scripts/caption_screenshots.py run-showcase/screenshots captioned
       - uses: actions/upload-artifact@v4
         if: always()
