@@ -8,11 +8,13 @@ import io.github.blaublue1303.createfixes.fix.CardboardSwordDurability;
 import io.github.blaublue1303.createfixes.fix.Issue9174BrassTunnelRotation;
 import io.github.blaublue1303.createfixes.fix.TrialSpawnerMovement;
 import io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import org.slf4j.Logger;
@@ -80,6 +82,7 @@ public final class CreateFixes {
 
     public CreateFixes(IEventBus modEventBus) {
         modEventBus.addListener(CreateFixes::commonSetup);
+        modEventBus.addListener(CreateFixes::loadComplete);
         modEventBus.addListener(CreateFixes::modifyDefaultComponents);
         if (FMLEnvironment.dist.isClient()) {
             apiFix("train_camera", io.github.blaublue1303.createfixes.client.TrainCameraReset::register);
@@ -95,14 +98,19 @@ public final class CreateFixes {
 
     private static void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
-            CreateFixesMixinPlugin.verifyAll(MIXIN_TARGETS);
+            // All classes in one go: a mixin whose class is not loaded by then counts as inactive.
+            List<String> targets = new ArrayList<>(MIXIN_TARGETS);
             if (FMLEnvironment.dist.isClient())
-                CreateFixesMixinPlugin.verifyAll(CLIENT_MIXIN_TARGETS);
+                targets.addAll(CLIENT_MIXIN_TARGETS);
+            CreateFixesMixinPlugin.verifyAll(targets);
             apiFix("brass_tunnel_rotation", Issue9174BrassTunnelRotation::register);
             apiFix("trial_spawner_movement", TrialSpawnerMovement::register);
-            // After all checks, so the summary shows the final state of every fix.
-            FixSummary.log(LOGGER);
         });
+    }
+
+    /** Last loading step, after all checks and API fixes, so the summary shows the final state of every fix. */
+    private static void loadComplete(FMLLoadCompleteEvent event) {
+        event.enqueueWork(() -> FixSummary.log(LOGGER));
     }
 
     /** API fixes that Create's next version contains itself. */
