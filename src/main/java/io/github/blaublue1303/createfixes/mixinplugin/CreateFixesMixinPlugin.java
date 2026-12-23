@@ -1,6 +1,7 @@
 package io.github.blaublue1303.createfixes.mixinplugin;
 
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -16,6 +17,7 @@ import org.slf4j.LoggerFactory;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
+import io.github.blaublue1303.createfixes.config.CreateVersion;
 import io.github.blaublue1303.createfixes.config.FixConfig;
 
 /**
@@ -32,20 +34,74 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 	private static final Logger LOGGER = LoggerFactory.getLogger("createfixes");
 	private static final String PREFIX = "createfixes$";
 
-	/** Simple mixin class name -> config key. */
-	private static final Map<String, String> FIX_OF_MIXIN = Map.of(
-		"ThresholdSwitchCapacityMixin", "threshold_switch",
-		"ThresholdSwitchScreenMixin", "threshold_switch",
-		"StickyPistonGearboxMixin", "sticky_piston_gearbox",
-		"PotatoProjectileGravityMixin", "potato_cannon_gravity",
-		"Issue7743FrogportOwnAddressMixin", "frogport_own_address",
-		"Issue10890CopycatItemUsedMixin", "copycat_item_used",
-		"Issue8082RepackagerDupeMixin", "repackager_dupe");
+	/** Create release that contains the fixes already merged on Create's development branch. */
+	public static final String NEXT_CREATE = "6.0.11";
+
+	/**
+	 * One fix mixin: its config key and the Create versions {@code [since, fixedIn)} that have the bug.
+	 * Null means open. Outside of that range the mixin is not applied.
+	 */
+	private record FixMixin(String key, String since, String fixedIn) {}
+
+	/** Simple mixin class name -> fix. */
+	private static final Map<String, FixMixin> FIX_OF_MIXIN = new LinkedHashMap<>();
+
+	private static void fix(String mixin, String key) {
+		FIX_OF_MIXIN.put(mixin, new FixMixin(key, null, null));
+	}
+
+	private static void untilNext(String mixin, String key, String since) {
+		FIX_OF_MIXIN.put(mixin, new FixMixin(key, since, NEXT_CREATE));
+	}
+
+	static {
+		fix("ThresholdSwitchCapacityMixin", "threshold_switch");
+		fix("ThresholdSwitchScreenMixin", "threshold_switch");
+		fix("StickyPistonGearboxMixin", "sticky_piston_gearbox");
+		fix("PotatoProjectileGravityMixin", "potato_cannon_gravity");
+		fix("Issue7743FrogportOwnAddressMixin", "frogport_own_address");
+		fix("Issue10890CopycatItemUsedMixin", "copycat_item_used");
+		fix("Issue8082RepackagerDupeMixin", "repackager_dupe");
+		fix("Issue10486PackagerStockMixin", "gauge_over_request");
+		fix("Issue10541MillstoneFullOutputMixin", "millstone_full_output");
+		fix("Issue9288FrogportBreakMixin", "frogport_break_drop");
+		FIX_OF_MIXIN.put("Issue10747UnpackOverflowMixin", new FixMixin("unpack_overflow", "6.0.2", null));
+		fix("Issue10761FanProgressMixin", "fan_progress");
+		fix("Issue10587DrillExperienceMixin", "drill_experience");
+		fix("Issue10809ToolboxPickMixin", "toolbox_pick_crash");
+
+		untilNext("Issue10426PackagerSimulateMixin", "packager_zero_request", null);
+		untilNext("Issue9891BeltFunnelBlockingMixin", "belt_funnel_blocking", null);
+		untilNext("Issue10843EmptyListFilterMixin", "empty_filters", "6.0.7");
+		untilNext("Issue9294EmptyAttributeFilterMixin", "empty_filters", "6.0.7");
+		untilNext("Issue10742TreeFertilizerMixin", "tree_fertilizer_drops", "6.0.9");
+		untilNext("Issue10141SmartObserverTankMixin", "smart_observer", null);
+		untilNext("Issue10026SmartObserverShulkerMixin", "smart_observer", null);
+		untilNext("Issue10351FillStackMixin", "fill_item_stack", null);
+		untilNext("Issue10669PloughBreakingMixin", "plough_breaking", null);
+		untilNext("Issue10395EjectorBlockMixin", "ejector_position", null);
+		untilNext("Issue10395EjectorLaunchMixin", "ejector_position", null);
+		untilNext("Issue8007EjectorInputMixin", "ejector_input", null);
+		untilNext("Issue8007EjectorSlotLimitMixin", "ejector_input", null);
+		untilNext("Issue10151DeskBellTimerMixin", "desk_bell_timer", null);
+		untilNext("Issue10471StockKeeperMenuMixin", "stock_keeper_menu", null);
+		untilNext("Issue10834GlueExplosionMixin", "glue_explosion_lag", null);
+		untilNext("Issue7724BasinRemainderMixin", "basin_remainder", null);
+		untilNext("Issue10218ContraptionCollisionMixin", "contraption_collision_crash", "6.0.10");
+		untilNext("Issue10721TrainRelocationMixin", "train_relocation_crash", null);
+		untilNext("Issue8761ToolboxEqualsMixin", "toolbox_in_vault", "6.0.6");
+		untilNext("PackageAddressCacheMixin", "address_match_cache", null);
+		untilNext("Issue10696SchematicPasteMixin", "schematic_paste", null);
+		untilNext("Issue10209UnboundKeysMixin", "unbound_keys", null);
+		untilNext("Issue10165BacktankGlintMixin", "backtank_glint", "6.0.10");
+		untilNext("Issue9828TrainHudLayerMixin", "train_hud_layer", "6.0.10");
+		untilNext("MaterialChecklistStackMixin", "material_checklist", null);
+	}
 
 	/** Mixins whose injections did not all find their target (for the log and the game tests). */
 	public static final Set<String> INACTIVE = ConcurrentHashMap.newKeySet();
 
-	/** Mixins left out because the Create code they need is not in this Create version. */
+	/** Mixins left out because this Create version does not have the bug (feature not there yet, or already fixed). */
 	public static final Set<String> NOT_IN_CREATE = ConcurrentHashMap.newKeySet();
 
 	/** Mixins whose injections were all found in the finished Create class. */
@@ -54,15 +110,20 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 	/** Mixins that Mixin applied to a Create class, whether or not the injector check could run. */
 	public static final Set<String> APPLIED_ANY = ConcurrentHashMap.newKeySet();
 
+	/** Mixins that should be applied to a class once it is loaded; see {@link #verifyAll}. */
+	private static final Set<String> EXPECTED = ConcurrentHashMap.newKeySet();
+
 	/** Config keys that at least one fix mixin implements. */
 	public static Set<String> mappedKeys() {
-		return Set.copyOf(FIX_OF_MIXIN.values());
+		Set<String> keys = new HashSet<>();
+		FIX_OF_MIXIN.values().forEach(f -> keys.add(f.key()));
+		return keys;
 	}
 
 	/** Simple names of the mixins that implement a config key, sorted. */
 	public static List<String> mixinsOf(String key) {
 		return FIX_OF_MIXIN.entrySet().stream()
-			.filter(e -> e.getValue().equals(key))
+			.filter(e -> e.getValue().key().equals(key))
 			.map(Map.Entry::getKey)
 			.sorted()
 			.toList();
@@ -82,17 +143,20 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 
 	@Override
 	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-		String needed = NEEDS_CLASS.get(simpleName(mixinClassName));
-		if (needed != null && CreateFixesMixinPlugin.class.getClassLoader().getResource(needed) == null) {
-			NOT_IN_CREATE.add(simpleName(mixinClassName));
-			LOGGER.info("Create Bugfixes: {} not needed with this Create version (feature not present)", simpleName(mixinClassName));
+		String mixin = simpleName(mixinClassName);
+		FixMixin fix = FIX_OF_MIXIN.get(mixin);
+		String needed = NEEDS_CLASS.get(mixin);
+		if (needed != null && CreateFixesMixinPlugin.class.getClassLoader().getResource(needed) == null
+			|| fix != null && !CreateVersion.isBetween(fix.since(), fix.fixedIn())) {
+			NOT_IN_CREATE.add(mixin);
+			LOGGER.debug("Create Bugfixes: {} not needed with Create {}", mixin, CreateVersion.installed());
 			return false;
 		}
-		String fix = FIX_OF_MIXIN.get(simpleName(mixinClassName));
-		if (fix != null && !FixConfig.isEnabled(fix)) {
-			LOGGER.debug("Create Bugfixes: fix '{}' is switched off in the config, {} not applied", fix, simpleName(mixinClassName));
+		if (fix != null && !FixConfig.isEnabled(fix.key())) {
+			LOGGER.debug("Create Bugfixes: fix '{}' is switched off in the config, {} not applied", fix.key(), mixin);
 			return false;
 		}
+		EXPECTED.add(mixin);
 		return true;
 	}
 
@@ -124,6 +188,9 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 				synchronized (APPLIED) {
 					APPLIED.add(new Applied(simpleName(mixinClassName), targetClassName, targetClass, handlers));
 				}
+			} else {
+				// Only adds methods, there is no injection point that could be missing.
+				VERIFIED.add(simpleName(mixinClassName));
 			}
 		} catch (RuntimeException e) {
 			LOGGER.warn("Create Bugfixes: could not check {} against {}", mixinClassName, targetClassName, e);
@@ -164,6 +231,10 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 				VERIFIED.add(a.mixin());
 				LOGGER.debug("Create Bugfixes: {} active", a.mixin());
 			}
+		}
+		for (String mixin : EXPECTED) {
+			if (!APPLIED_ANY.contains(mixin) && INACTIVE.add(mixin))
+				LOGGER.warn("Create Bugfixes: {} could not be applied to this Create version, the fix is inactive.", mixin);
 		}
 	}
 

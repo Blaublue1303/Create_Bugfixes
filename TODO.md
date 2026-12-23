@@ -71,9 +71,21 @@ Aufwand: S = Tag/Datapack oder ein kleiner Mixin, M = ein bis zwei Mixins mit et
 - [x] 🟨 **#10890** Copycat befüllen erhöht `Stats.ITEM_USED` nicht, daher füllen Auto-Refill-Mods die Hand nicht nach · S
   → `Issue10890CopycatItemUsedMixin` (Game-Test grün). Statt in das Lambda zu greifen, merkt sich der Mixin die Stackgröße am Anfang von `useItemOn` und `setPlacedBy` und vergibt den Stat, wenn sie gesunken ist.
 
+## Version 0.4.0 (23.12.2026)
+
+32 weitere Fixes, Liste in der [README](README.md) und im [CHANGELOG](CHANGELOG.md). Die Ursachen wurden im Create-Code belegt.
+
+Weiter offen:
+- #10730, #10117, #10826: keine Ursache im Code belegt.
+- #8190: Der Fix für #10747 verhindert verschwundene Items beim Auspacken, ob das die gemeldete Ursache war, ist nicht belegt.
+- #8761 mit Create 6.0.0 bis 6.0.5: Der Fix braucht Code, den es erst ab 6.0.6 gibt.
+- #10912, #10067, #10642, #10615, #10814, #10624, #10530: noch nicht untersucht oder größerer Eingriff.
+- #8734 (Redstone Link / Nixie Tube): bewusst nicht geändert, weil es bestehende Anlagen verändern würde.
+- Ohne eigenen Verhaltenstest: Belt Funnel, Ejector-Position, Befüllen von Stacks, Smart Observer am Tank, Materialliste und alle reinen Client-Fixes.
+
 ## Bewusst nicht im Scope
 
-- Schon als „fixed in next release“ markiert: #8761 (Toolbox in Vaults), #7681 (Weighted Ejector + Brass Funnel), #7724 (Mixer gibt Eimer nicht zurück), #9828 (Zug-GUI unter Rüstungsleiste), #8454 (Pipe-Fenster auf macOS), #10255 (Dupe mit Sable).
+- Schon als „fixed in next release“ markiert: #8454 (Pipe-Fenster auf macOS), #10255 (Dupe mit Sable). Andere dieser Fehler behebt die Mod seit 0.4.0 bis zum Erscheinen von Create 6.0.11 selbst.
 - Treiber- oder modspezifische Rendering-Probleme, z. B. #7577 (Intel-iGPU).
 - Bugs, die nur mit einer bestimmten Fremd-Mod auftreten (#8258, #9241, #10067, #10852), außer sie betreffen unseren Server.
 

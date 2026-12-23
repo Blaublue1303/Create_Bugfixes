@@ -1,7 +1,6 @@
 package io.github.blaublue1303.createfixes.gametest;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -47,27 +46,10 @@ public final class CreateFixesGameTests {
 
 	private static final String EMPTY = "empty";
 
-	/** Loads every class a mixin targets; a mixin that no longer fits Create fails here. */
-	private static final List<String> MIXIN_TARGETS = List.of(
-		"com.simibubi.create.content.redstone.thresholdSwitch.ThresholdSwitchBlockEntity",
-		"com.simibubi.create.content.equipment.potatoCannon.PotatoProjectileEntity",
-		"com.simibubi.create.content.contraptions.piston.PistonContraption",
-		"com.simibubi.create.content.decoration.copycat.CopycatBlock",
-		"com.simibubi.create.content.logistics.packagePort.frogport.FrogportBlockEntity"
-	);
-
 	private CreateFixesGameTests() {}
 
 	@GameTest(template = EMPTY)
 	public static void mixinsApply(GameTestHelper helper) {
-		for (String target : MIXIN_TARGETS) {
-			try {
-				Class.forName(target);
-			} catch (Throwable t) {
-				helper.fail("Mixin target " + target + " failed to load: " + t);
-				return;
-			}
-		}
 		// Since injections are optional, a fix that no longer fits Create only shows up here.
 		io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin.verifyAll(CreateFixes.MIXIN_TARGETS);
 		if (!io.github.blaublue1303.createfixes.mixinplugin.CreateFixesMixinPlugin.INACTIVE.isEmpty()) {

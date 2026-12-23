@@ -31,7 +31,8 @@ public final class FixConfig {
 	public record Fix(String key, String issues, String en, String de) {}
 
 	/** Fixes that are not mixins but use Create's API (see {@code CreateFixes}); they still need a switch. */
-	public static final Set<String> API_KEYS = Set.of("brass_tunnel_rotation");
+	public static final Set<String> API_KEYS = Set.of("brass_tunnel_rotation", "trial_spawner_movement",
+		"cardboard_sword", "train_camera");
 
 	private static final Logger LOGGER = LoggerFactory.getLogger("createfixes");
 	private static final String FILE_NAME = "createfixes.properties";
@@ -58,7 +59,103 @@ public final class FixConfig {
 			"Copycat befuellen zaehlt als Item-Benutzung (Auto-Refill-Mods)"),
 		new Fix("repackager_dupe", "#8082, #8600, #10482",
 			"Re-Packager no longer duplicates or deletes items when repacking orders with recipes",
-			"Re-Packager verdoppelt oder loescht beim Umpacken von Rezept-Bestellungen keine Items mehr"));
+			"Re-Packager verdoppelt oder loescht beim Umpacken von Rezept-Bestellungen keine Items mehr"),
+		new Fix("gauge_over_request", "#9987, #10486",
+			"Factory Gauges no longer order too much because stock is read as 0 for a moment or arrivals are counted twice",
+			"Factory Gauges bestellen nicht mehr zu viel, weil der Bestand kurz als 0 gelesen oder eine Lieferung doppelt gezaehlt wird"),
+		new Fix("packager_zero_request", "#10426",
+			"A Packager no longer loses its package when another mod asks it for 0 items",
+			"Packager verliert sein Paket nicht mehr, wenn eine andere Mod 0 Items anfragt"),
+		new Fix("unpack_overflow", "#10747",
+			"Items that do not fit when a Packager unpacks are dropped instead of deleted",
+			"Items, die beim Auspacken nicht ins Lager passen, fallen auf den Boden statt zu verschwinden"),
+		new Fix("frogport_break_drop", "#9288",
+			"Breaking a Frogport while it catches a package drops the package instead of deleting it",
+			"Wird ein Frogport beim Fangen abgebaut, faellt das Paket heraus statt zu verschwinden"),
+		new Fix("millstone_full_output", "PR #10541",
+			"A full Millstone stops instead of grinding items into nothing",
+			"Voller Millstone haelt an, statt Items ins Nichts zu mahlen"),
+		new Fix("basin_remainder", "#7724",
+			"Mixing and packing recipes give empty buckets, bottles and bowls back",
+			"Mischen und Pressen gibt leere Eimer, Flaschen und Schuesseln zurueck"),
+		new Fix("toolbox_in_vault", "#8761",
+			"Toolboxes can be taken out of logistics systems again (equal toolboxes are recognised)",
+			"Toolboxen lassen sich wieder aus Lagersystemen anfordern (gleiche Toolboxen werden erkannt)"),
+		new Fix("ejector_input", "#8007, #7681",
+			"An empty Weighted Ejector accepts a whole stack and works with Brass Funnels",
+			"Leerer Weighted Ejector nimmt einen ganzen Stack an und funktioniert mit Brass Funnels"),
+		new Fix("ejector_position", "PR #10395",
+			"Weighted Ejectors work far away from the world centre",
+			"Weighted Ejector funktioniert auch weit weg vom Weltmittelpunkt"),
+		new Fix("belt_funnel_blocking", "PR #9891",
+			"A belt funnel in front of a full vault stops the belt instead of letting items pass",
+			"Funnel am Bandende vor vollem Vault haelt das Band an, statt Items durchzulassen"),
+		new Fix("empty_filters", "PR #10843, PR #9294",
+			"Empty deny-list filters let everything through",
+			"Leere Sperrlisten-Filter lassen alles durch"),
+		new Fix("smart_observer", "PR #10141, PR #10026",
+			"Smart Observer: no crash when an observed tank or cauldron goes away, filled Shulker Boxes match filters",
+			"Smart Observer: kein Absturz, wenn Tank oder Kessel verschwindet, gefuellte Shulkerboxen passen zu Filtern"),
+		new Fix("fill_item_stack", "PR #10351",
+			"Filling an item from a tank by hand asks for the amount of one item, not of the stack",
+			"Befuellen per Hand am Tank rechnet mit einem Item statt mit dem ganzen Stack"),
+		new Fix("fan_progress", "#10761",
+			"Two fans with different effects no longer reset each other's progress on belts and depots",
+			"Zwei Ventilatoren mit verschiedenen Effekten setzen sich auf Baendern und Depots nicht mehr zurueck"),
+		new Fix("plough_breaking", "#10669",
+			"Mechanical Ploughs no longer stop working after 1561 uses",
+			"Mechanical Plough hoert nicht mehr nach 1561 Benutzungen auf"),
+		new Fix("tree_fertilizer_drops", "PR #10742",
+			"Tree Fertilizer no longer drops the sapling as an extra item",
+			"Tree Fertilizer laesst den Setzling nicht mehr zusaetzlich fallen"),
+		new Fix("drill_experience", "#10587",
+			"Mechanical Drills no longer destroy experience orbs",
+			"Mechanical Drills zerstoeren keine Erfahrungskugeln mehr"),
+		new Fix("desk_bell_timer", "PR #10151",
+			"A Desk Bell no longer stays pressed after a restart",
+			"Desk Bell bleibt nach einem Neustart nicht mehr gedrueckt"),
+		new Fix("stock_keeper_menu", "PR #10471",
+			"Stock Keeper window: server and client use the same menu",
+			"Stock-Keeper-Fenster: Server und Client benutzen dasselbe Menue"),
+		new Fix("trial_spawner_movement", "PR #10456",
+			"The spawner movement setting also covers Trial Spawners",
+			"Die Spawner-Einstellung fuer Contraptions gilt auch fuer Trial Spawner"),
+		new Fix("cardboard_sword", "PR #10136",
+			"The Cardboard Sword does not break",
+			"Cardboard Sword geht nicht kaputt"),
+		new Fix("glue_explosion_lag", "#10834",
+			"Explosions ignore Super Glue (less lag)",
+			"Explosionen ignorieren Super Glue (weniger Lag)"),
+		new Fix("contraption_collision_crash", "#10218",
+			"No crash when an entity is exactly in the centre of a contraption block",
+			"Kein Absturz, wenn ein Wesen genau in der Mitte eines Contraption-Blocks steht"),
+		new Fix("train_relocation_crash", "PR #10721",
+			"No server error when a train is moved that no longer exists",
+			"Kein Serverfehler beim Umsetzen eines Zuges, den es nicht mehr gibt"),
+		new Fix("address_match_cache", "Create commit deb9ff3",
+			"Package addresses are compared faster (less server load)",
+			"Paketadressen werden schneller verglichen (weniger Serverlast)"),
+		new Fix("toolbox_pick_crash", "#10809",
+			"No crash when picking an entity without an item near a Toolbox",
+			"Kein Absturz bei Mittelklick auf ein Wesen ohne Item neben einer Toolbox"),
+		new Fix("train_camera", "PR #10741",
+			"The train camera distance is reset when leaving a world",
+			"Kameraabstand vom Zug wird beim Verlassen der Welt zurueckgesetzt"),
+		new Fix("schematic_paste", "PR #10696",
+			"Schematic coordinates with spaces can be pasted",
+			"Schematic-Koordinaten mit Leerzeichen lassen sich einfuegen"),
+		new Fix("unbound_keys", "#10209",
+			"No error when a Create key is not bound",
+			"Kein Fehler, wenn eine Create-Taste nicht belegt ist"),
+		new Fix("backtank_glint", "PR #10165",
+			"Worn Backtanks only shine when enchanted",
+			"Getragene Backtanks glaenzen nur, wenn sie verzaubert sind"),
+		new Fix("train_hud_layer", "#9828",
+			"The train display is drawn above the experience level",
+			"Zuganzeige liegt ueber der Erfahrungsstufe"),
+		new Fix("material_checklist", "Create commit a2a71da",
+			"Material Checklist counts stacks with the real stack size",
+			"Materialliste rechnet mit der echten Stackgroesse"));
 
 	private static Properties values;
 
@@ -119,7 +216,7 @@ public final class FixConfig {
 			sb.append('\n');
 			sb.append("# ").append(f.en()).append('\n');
 			sb.append("# ").append(f.de()).append('\n');
-			sb.append("# Create issue: ").append(f.issues()).append('\n');
+			sb.append("# Create issue or pull request: ").append(f.issues()).append('\n');
 			sb.append(f.key()).append('=').append(isOn(props, f.key()) ? "true" : "false").append('\n');
 		}
 		try {
