@@ -16,6 +16,7 @@ import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.content.kinetics.fan.processing.AllFanProcessingTypes;
 import com.simibubi.create.content.kinetics.fan.processing.FanProcessing;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
+import com.simibubi.create.content.logistics.box.PackageEntity;
 import com.simibubi.create.content.logistics.box.PackageItem;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportBlockEntity;
 import com.simibubi.create.content.logistics.packager.InventorySummary;
@@ -153,22 +154,29 @@ public final class FixBehaviourGameTests {
 		frogport.currentlyDepositing = false;
 		frogport.animationProgress.startWithValue(0).chase(1, 0.1, Chaser.LINEAR);
 		helper.getLevel().destroyBlock(helper.absolutePos(CENTER), false);
-		int boxes = dropped(helper, box);
-		helper.assertTrue(boxes == 1, "Expected 1 package on the ground, found " + boxes);
-		helper.succeed();
+		// A dropped package turns from an item into Create's own entity one tick later.
+		helper.runAfterDelay(3, () -> {
+			var boxes = helper.getLevel().getEntitiesOfClass(PackageEntity.class, new AABB(helper.absolutePos(CENTER)).inflate(3));
+			helper.assertTrue(boxes.size() == 1, "Expected 1 package on the ground, found " + boxes.size());
+			helper.assertTrue(ItemStack.isSameItemSameComponents(boxes.get(0).getBox(), box), "The package has other contents");
+			helper.succeed();
+		});
 	}
 
 	/** Create #8007 / #7681: an empty Weighted Ejector accepts more than one item at once. */
-	@GameTest(template = EMPTY)
+	@GameTest(template = EMPTY, timeoutTicks = 300)
 	public static void ejectorTakesStacks(GameTestHelper helper) {
-		helper.setBlock(CENTER, AllBlocks.WEIGHTED_EJECTOR.getDefaultState());
-		helper.runAfterDelay(3, () -> {
+		// It only accepts items after it was wound up, so it needs a motor.
+		helper.setBlock(CENTER.west(), AllBlocks.CREATIVE_MOTOR.getDefaultState()
+			.setValue(BlockStateProperties.FACING, Direction.EAST));
+		helper.setBlock(CENTER, AllBlocks.WEIGHTED_EJECTOR.getDefaultState()
+			.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+		helper.succeedWhen(() -> {
 			IItemHandler items = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(CENTER), null);
 			helper.assertTrue(items != null, "Ejector has no inventory");
 			ItemStack rest = items.insertItem(0, new ItemStack(Items.STONE, 32), true);
 			helper.assertTrue(rest.isEmpty(), rest.getCount() + " of 32 items were refused");
 			helper.assertTrue(items.getSlotLimit(0) > 0, "Slot limit is 0");
-			helper.succeed();
 		});
 	}
 
