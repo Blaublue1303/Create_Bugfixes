@@ -56,6 +56,19 @@ schon behoben; solche Fixes schalten sich ab Create 6.0.11 von selbst ab.
 | [PR #10165](https://github.com/Creators-of-Create/Create/pull/10165) | Getragene Backtanks glänzen nur, wenn sie verzaubert sind (nur 6.0.10) | ✅ Mixin (ungetestet) | `backtank_glint` |
 | [#9828](https://github.com/Creators-of-Create/Create/issues/9828) | Zuganzeige liegt über der Erfahrungsstufe (nur 6.0.10) | ✅ Mixin (ungetestet) | `train_hud_layer` |
 | [a2a71da](https://github.com/Creators-of-Create/Create/commit/a2a71da) | Materialliste rechnet mit der echten Stackgröße | ✅ Mixin (ungetestet) | `material_checklist` |
+| [#9302](https://github.com/Creators-of-Create/Create/issues/9302), [#9765](https://github.com/Creators-of-Create/Create/issues/9765) | Schnelles Klicken auf eine Chain-Conveyor-Verbindung verdoppelt keine Ketten mehr | ✅ Mixin (Game-Test im Repo) | `chain_dupe` |
+| [#9799](https://github.com/Creators-of-Create/Create/issues/9799) | Pakete verdoppeln sich nicht mehr, wenn eine Postbox von der Station wegbewegt wird | ✅ Mixin (Game-Test im Repo) | `postbox_dupe` |
+| [#10247](https://github.com/Creators-of-Create/Create/issues/10247) | Toolboxen überstehen Explosionen immer, samt Inhalt | ✅ Mixin (Game-Test im Repo) | `toolbox_explosion` |
+| [#10408](https://github.com/Creators-of-Create/Create/issues/10408), [#8135](https://github.com/Creators-of-Create/Create/issues/8135) | Packager wird gespeichert, auch wenn sich der gemerkte Bestand nicht schreiben lässt | ✅ Mixin (Game-Test im Repo) | `packager_save` |
+| [#10054](https://github.com/Creators-of-Create/Create/issues/10054) | Bestellungen mit demselben Item in mehreren Slots kommen vollständig an, wenn mehrere Packager es haben (ab 6.0.3) | ✅ Mixin (Game-Test im Repo) | `repeated_items` |
+| [#10922](https://github.com/Creators-of-Create/Create/issues/10922) | Factory Gauges lassen sich an jeder Seite eines vorhandenen Gauges ansetzen | ✅ Mixin (Game-Test im Repo) | `gauge_side_click` |
+| [#10292](https://github.com/Creators-of-Create/Create/issues/10292), [#9416](https://github.com/Creators-of-Create/Create/issues/9416) | Ventilatoren blasen in jeder Richtung an Drills und Kolben vorbei, nicht nur in manchen | ✅ Mixin (Game-Test im Repo) | `fan_direction` |
+| [#9381](https://github.com/Creators-of-Create/Create/issues/9381) | Deployer bauen Schildkröteneier einzeln ab, wie Spieler | ✅ Mixin (Game-Test im Repo) | `turtle_eggs` |
+| [#10459](https://github.com/Creators-of-Create/Create/issues/10459) | Abgebautes Eis wird auch mit ausgeschalteter Spielregel doTileDrops zu Wasser | ✅ Mixin (Game-Test im Repo) | `ice_without_drops` |
+| [#10289](https://github.com/Creators-of-Create/Create/issues/10289) | Diving Helmet gibt auch dann Luft, wenn man unter Wasser Lava berührt (ab 6.0.7) | ✅ Mixin (Game-Test im Repo) | `diving_helmet_lava` |
+| [#10530](https://github.com/Creators-of-Create/Create/issues/10530) | Der Server prüft, was das Dreh-Menü des Schraubenschlüssels ändern darf | ✅ Mixin (Game-Test im Repo) | `wrench_menu_check` |
+| [#10862](https://github.com/Creators-of-Create/Create/issues/10862) | Rezepte aus einem endlosen Lager bestellen friert das Spiel nicht mehr ein (ab 6.0.6) | ✅ Mixin (ungetestet) | `endless_ingredients` |
+| [#10166](https://github.com/Creators-of-Create/Create/issues/10166) | Auf Servern werden nur Adressen von Clipboards in der Nähe vorgeschlagen | ✅ Mixin (ungetestet) | `clipboard_addresses` |
 | alle weiteren | siehe [TODO.md](TODO.md) | offen | – |
 
 "Ungetestet" heißt: Der Mixin greift laut Game-Test, das Verhalten im Spiel ist noch nicht ausprobiert.
@@ -126,7 +139,7 @@ Jeder Push baut die Mod außerdem per GitHub Actions; das fertige Jar hängt dan
 - #9174: Ein gedrehter Brass Tunnel nimmt seine Filter mit,
 - #7688 / #9490: Threshold Switch zählt echte Stacks,
 - #8082 / #8600 / #10482: Re-Packager behält die Item-Anzahl,
-- das Verhalten der Fixes aus 0.4.0, die in der Tabelle „Game-Test im Repo“ haben (`FixBehaviourGameTests`).
+- das Verhalten der Fixes ab 0.4.0, die in der Tabelle „Game-Test im Repo“ haben (`FixBehaviourGameTests`, `MoreFixGameTests`).
 
 „Ungetestet“ in der Tabelle heißt: Der Mixin greift laut Game-Test, das Verhalten im Spiel ist aber noch nicht ausprobiert.
 Die Client-Mixins werden vom Server-Test nicht erfasst.

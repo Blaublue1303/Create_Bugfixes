@@ -2,7 +2,7 @@
 
 > **AI disclosure:** This mod was made with the help of AI (Claude by Anthropic). Research, code, mixins and texts were largely written by the AI and are reviewed and published by Blaublue1303.
 
-**Fixes more than 40 known bugs in Create 6.0.0 to 6.0.10 for Minecraft 1.21.1 (NeoForge) — without changing Create itself.**
+**Fixes more than 60 known bugs in Create 6.0.0 to 6.0.10 for Minecraft 1.21.1 (NeoForge) — without changing Create itself.**
 
 Every fix targets a problem reported on [Create's GitHub page](https://github.com/Creators-of-Create/Create/issues) and can be switched off on its own in `config/createfixes.properties`. Fixes that the next Create version contains itself switch themselves off there.
 
@@ -68,6 +68,25 @@ Every fix targets a problem reported on [Create's GitHub page](https://github.co
 - [PR #10165](https://github.com/Creators-of-Create/Create/pull/10165) — Worn Backtanks only shine when enchanted.
 - [#9828](https://github.com/Creators-of-Create/Create/issues/9828) — The train display is drawn above the experience level.
 - [a2a71da](https://github.com/Creators-of-Create/Create/commit/a2a71da) — Material Checklist counts stacks with the real stack size.
+
+**Duplication and item loss** (new in 0.5.0)
+- [#9302](https://github.com/Creators-of-Create/Create/issues/9302), [#9765](https://github.com/Creators-of-Create/Create/issues/9765) — Clicking a Chain Conveyor connection quickly no longer duplicates chains.
+- [#9799](https://github.com/Creators-of-Create/Create/issues/9799) — Packages are no longer duplicated by moving a Postbox away from its station.
+- [#10247](https://github.com/Creators-of-Create/Create/issues/10247) — Toolboxes always survive explosions with their contents.
+- [#10408](https://github.com/Creators-of-Create/Create/issues/10408), [#8135](https://github.com/Creators-of-Create/Create/issues/8135) — A Packager is saved even if its remembered stock cannot be written.
+- [#10054](https://github.com/Creators-of-Create/Create/issues/10054) — Orders with the same item in several slots arrive complete when several Packagers have it.
+
+**Machines and building** (new in 0.5.0)
+- [#10922](https://github.com/Creators-of-Create/Create/issues/10922) — Factory Gauges can be added by clicking any side of an existing one.
+- [#10292](https://github.com/Creators-of-Create/Create/issues/10292), [#9416](https://github.com/Creators-of-Create/Create/issues/9416) — Fans blow past Drills and Pistons in every direction, not only in some.
+- [#9381](https://github.com/Creators-of-Create/Create/issues/9381) — Deployers break Turtle Eggs one after the other, like players.
+- [#10459](https://github.com/Creators-of-Create/Create/issues/10459) — Drilled ice turns into water even when the game rule doTileDrops is off.
+- [#10289](https://github.com/Creators-of-Create/Create/issues/10289) — The Diving Helmet still gives air when you touch lava under water.
+
+**Servers and Stock Keeper** (new in 0.5.0)
+- [#10530](https://github.com/Creators-of-Create/Create/issues/10530) — The server checks what the wrench rotation menu may change.
+- [#10862](https://github.com/Creators-of-Create/Create/issues/10862) — Ordering recipes from an endless stock no longer freezes the game.
+- [#10166](https://github.com/Creators-of-Create/Create/issues/10166) — On servers, only addresses of nearby Clipboards are suggested.
 
 **Tags**
 - [#10674](https://github.com/Creators-of-Create/Create/issues/10674) — The Controller Rail is now part of `#minecraft:rails`.
