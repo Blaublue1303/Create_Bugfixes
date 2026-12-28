@@ -79,9 +79,19 @@ Weiter offen:
 - #10730, #10117, #10826: keine Ursache im Code belegt.
 - #8190: Der Fix für #10747 verhindert verschwundene Items beim Auspacken, ob das die gemeldete Ursache war, ist nicht belegt.
 - #8761 mit Create 6.0.0 bis 6.0.5: Der Fix braucht Code, den es erst ab 6.0.6 gibt.
-- #10912, #10067, #10642, #10615, #10814, #10624, #10530: noch nicht untersucht oder größerer Eingriff.
+- #10067, #10615, #10814: noch nicht untersucht oder größerer Eingriff.
 - #8734 (Redstone Link / Nixie Tube): bewusst nicht geändert, weil es bestehende Anlagen verändern würde.
 - Ohne eigenen Verhaltenstest: Belt Funnel, Ejector-Position, Befüllen von Stacks, Smart Observer am Tank, Materialliste und alle reinen Client-Fixes.
+
+## Version 0.5.0 (28.12.2026)
+
+13 weitere Fixes, Liste in der [README](README.md) und im [CHANGELOG](CHANGELOG.md). Alle Fehler stecken auch noch im Entwicklungszweig von Create.
+
+Untersucht, aber nicht geändert:
+- #10912: Zwei Packager am selben Lager melden eine Lieferung doppelt. Dafür müssten sie sich untereinander absprechen, größerer Eingriff.
+- #10624: Beim Löschen einer Stock-Keeper-Kategorie vertraut der Server dem Filter des Clients. Der Server weiß an dieser Stelle nicht, welcher Filter wirklich entfernt wurde.
+- #10642 (Pulse Timer), #10863 (gedrehter Rotation Speed Controller), #10713: würden bestehende Anlagen verändern.
+- #9850: Im Code von Create 6.0.10 speichert der Threshold Switch seine Werte für Schematics, keine Ursache gefunden.
 
 ## Bewusst nicht im Scope
 

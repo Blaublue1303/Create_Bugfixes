@@ -2,6 +2,32 @@
 
 > **AI disclosure:** This mod was made with the help of AI (Claude by Anthropic). Research, code, mixins and texts were largely written by the AI and are reviewed and published by Blaublue1303.
 
+## 0.5.0
+Made with the help of AI (Claude by Anthropic).
+
+13 new fixes. Each one has its own switch in `config/createfixes.properties`. Numbers are issues of Create.
+
+**Duplication and item loss**
+- Clicking a Chain Conveyor connection quickly no longer duplicates chains (#9302, #9765).
+- Packages are no longer duplicated by moving a Postbox away from its station (#9799).
+- Toolboxes always survive explosions with their contents (#10247).
+- A Packager is saved even if its remembered stock cannot be written (#10408, #8135).
+- Orders with the same item in several slots arrive complete when several Packagers have it (#10054).
+
+**Machines and building**
+- Factory Gauges can be added by clicking any side of an existing one (#10922).
+- Fans blow past Drills and Pistons in every direction, not only in some (#10292, #9416).
+- Deployers break Turtle Eggs one after the other, like players (#9381).
+- Drilled ice turns into water even when the game rule doTileDrops is off (#10459).
+- The Diving Helmet still gives air when you touch lava under water (#10289).
+
+**Servers and Stock Keeper**
+- The server checks what the wrench rotation menu may change (#10530).
+- Ordering recipes from an endless stock no longer freezes the game (#10862).
+- On servers, only addresses of nearby Clipboards are suggested (#10166).
+
+Good to know: air that was blocked by the side of a Drill or an extended Piston in some directions now passes in all of them. If you use such a block to stop a fan, use a full block instead or set `fan_direction=false`.
+
 ## 0.4.0
 Made with the help of AI (Claude by Anthropic).
 

@@ -69,6 +69,19 @@ public final class CreateFixesMixinPlugin implements IMixinConfigPlugin {
 		fix("Issue10761FanProgressMixin", "fan_progress");
 		fix("Issue10587DrillExperienceMixin", "drill_experience");
 		fix("Issue10809ToolboxPickMixin", "toolbox_pick_crash");
+		fix("Issue9302ChainConnectionMixin", "chain_dupe");
+		fix("Issue9799MovedPostboxMixin", "postbox_dupe");
+		fix("Issue10247ToolboxExplosionMixin", "toolbox_explosion");
+		fix("Issue10408PackagerSaveMixin", "packager_save");
+		FIX_OF_MIXIN.put("Issue10054RepeatedItemsMixin", new FixMixin("repeated_items", "6.0.3", null));
+		fix("Issue10922GaugeSideClickMixin", "gauge_side_click");
+		fix("Issue10292FanDirectionMixin", "fan_direction");
+		fix("Issue9381TurtleEggsMixin", "turtle_eggs");
+		fix("Issue10459IceWithoutDropsMixin", "ice_without_drops");
+		FIX_OF_MIXIN.put("Issue10289DivingHelmetMixin", new FixMixin("diving_helmet_lava", "6.0.7", null));
+		fix("Issue10530RadialWrenchMixin", "wrench_menu_check");
+		FIX_OF_MIXIN.put("Issue10862InfiniteIngredientsMixin", new FixMixin("endless_ingredients", "6.0.6", null));
+		fix("Issue10166ClipboardAddressMixin", "clipboard_addresses");
 
 		untilNext("Issue10426PackagerSimulateMixin", "packager_zero_request", null);
 		untilNext("Issue9891BeltFunnelBlockingMixin", "belt_funnel_blocking", null);
